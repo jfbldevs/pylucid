@@ -1,0 +1,225 @@
+import io
+
+from django.http import HttpResponse
+from django.shortcuts import get_object_or_404, render
+from django.utils import timezone
+from pygments import highlight
+from pygments.formatters import HtmlFormatter
+from pygments.lexers import PythonLexer
+
+from .models import Category, ChartExample, ChartType
+
+
+def home(request):
+    categories = Category.objects.prefetch_related('chart_types__examples')
+    chart_types = ChartType.objects.select_related('category').prefetch_related('examples')
+    featured_charts = ChartExample.objects.filter(is_featured=True)[:6]
+    return render(request, 'gallery/home.html', {
+        'categories': categories,
+        'chart_types': chart_types,
+        'featured_charts': featured_charts,
+    })
+
+
+def gallery_list(request):
+    categories = Category.objects.prefetch_related('chart_types')
+    library_filter = request.GET.get('library', '')
+
+    chart_types = ChartType.objects.select_related('category')
+    if library_filter:
+        chart_types = chart_types.filter(library=library_filter)
+
+    return render(request, 'gallery/gallery_list.html', {
+        'categories': categories,
+        'chart_types': chart_types,
+        'library_filter': library_filter,
+    })
+
+
+def category_detail(request, category_slug):
+    category = get_object_or_404(Category, slug=category_slug)
+    chart_types = category.chart_types.prefetch_related('examples')
+    return render(request, 'gallery/category_detail.html', {
+        'category': category,
+        'chart_types': chart_types,
+    })
+
+
+def chart_type_detail(request, slug):
+    """Show all examples for a specific chart type."""
+    chart_type = get_object_or_404(
+        ChartType.objects.select_related('category'),
+        slug=slug
+    )
+    examples = chart_type.examples.all()
+    return render(request, 'gallery/chart_type_detail.html', {
+        'chart_type': chart_type,
+        'examples': examples,
+    })
+
+
+def chart_detail(request, slug):
+    chart = get_object_or_404(
+        ChartExample.objects.select_related('chart_type__category'),
+        slug=slug
+    )
+
+    # Highlight code (CSS loaded from static pygments.css)
+    formatter = HtmlFormatter(style='monokai', linenos=False, cssclass='highlight')
+    highlighted_code = highlight(chart.code, PythonLexer(), formatter)
+
+    # Render chart if not cached
+    if not chart.is_rendered:
+        chart.render_and_cache()
+
+    # For matplotlib: use static file URL
+    # For plotly: read HTML content from file (interactive)
+    if chart.chart_type.library == 'matplotlib':
+        chart_html = f'<img src="{chart.svg_full_url}" class="w-full h-auto rounded-lg" alt="{chart.title}">'
+    else:
+        # Plotly: read HTML from file
+        with open(chart.svg_full_path, 'r', encoding='utf-8') as f:
+            chart_html = f.read()
+
+    # Related charts
+    related_charts = ChartExample.objects.filter(
+        chart_type=chart.chart_type
+    ).exclude(pk=chart.pk)[:4]
+
+    return render(request, 'gallery/chart_detail.html', {
+        'chart': chart,
+        'highlighted_code': highlighted_code,
+        'chart_html': chart_html,
+        'related_charts': related_charts,
+    })
+
+
+def chart_preview(request, pk):
+    """HTMX endpoint for chart preview in gallery grid."""
+    chart = get_object_or_404(ChartExample, pk=pk)
+
+    # Render if not cached
+    if not chart.is_rendered:
+        chart.render_and_cache()
+
+    # For matplotlib: return img tag with static URL
+    # For plotly: read HTML from file
+    if chart.chart_type.library == 'matplotlib':
+        html = f'<img src="{chart.svg_preview_url}" class="w-full h-full object-contain" alt="{chart.title}">'
+    else:
+        with open(chart.svg_preview_path, 'r', encoding='utf-8') as f:
+            html = f.read()
+
+    return HttpResponse(html)
+
+
+def filter_charts(request):
+    """HTMX endpoint for filtering charts."""
+    library = request.GET.get('library', '')
+    category_id = request.GET.get('category', '')
+
+    charts = ChartExample.objects.select_related('chart_type__category')
+
+    if library:
+        charts = charts.filter(chart_type__library=library)
+    if category_id:
+        charts = charts.filter(chart_type__category_id=category_id)
+
+    return render(request, 'gallery/partials/chart_grid.html', {
+        'charts': charts[:12],
+    })
+
+
+def generate_chart(chart_example, preview=False):
+    """Execute chart code and return HTML representation."""
+    library = chart_example.chart_type.library
+    code = chart_example.code
+
+    # Safe namespace for execution
+    namespace = {}
+
+    try:
+        if library == 'matplotlib':
+            return _generate_matplotlib(code, namespace, preview)
+        elif library == 'plotly':
+            return _generate_plotly(code, namespace, preview)
+    except Exception as e:
+        return f'<div class="text-red-500 p-4">Error generating chart: {str(e)}</div>'
+
+    return '<div class="text-gray-500 p-4">Unsupported library</div>'
+
+
+def _generate_matplotlib(code, namespace, preview=False):
+    """Generate matplotlib chart and return as SVG."""
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    import numpy as np
+
+    # Provide imports in namespace
+    namespace['plt'] = plt
+    namespace['np'] = np
+
+    # Modify code for preview (smaller size)
+    if preview:
+        import re
+        code = re.sub(r'figsize=\(\d+,\s*\d+\)', 'figsize=(8, 5)', code)
+
+    # Remove plt.show() as we'll save to buffer instead
+    code = code.replace('plt.show()', '')
+
+    # Execute complete code
+    exec(code, namespace)
+
+    # Get figure from namespace or current figure
+    fig = namespace.get('fig') or plt.gcf()
+
+    # Save to buffer as SVG
+    buffer = io.BytesIO()
+    fig.savefig(buffer, format='svg', bbox_inches='tight', pad_inches=0.2,
+                facecolor=fig.get_facecolor(), edgecolor='none')
+    buffer.seek(0)
+    svg_content = buffer.getvalue().decode('utf-8')
+    plt.close(fig)
+
+    # Add CSS class to SVG for responsive sizing
+    svg_content = svg_content.replace(
+        '<svg ',
+        '<svg class="w-full h-auto rounded-lg" style="max-width:100%;" '
+    )
+
+    return svg_content
+
+
+def _generate_plotly(code, namespace, preview=False):
+    """Generate plotly chart and return as HTML."""
+    import plotly.graph_objects as go
+    import plotly.express as px
+    import numpy as np
+
+    namespace['go'] = go
+    namespace['px'] = px
+    namespace['np'] = np
+
+    # Execute code
+    exec(code, namespace)
+
+    # Get figure from namespace
+    fig = namespace.get('fig')
+    if fig is None:
+        return '<div class="text-gray-500 p-4">No figure generated</div>'
+
+    # Configure layout
+    height = 300 if preview else 500
+    fig.update_layout(
+        margin=dict(l=40, r=40, t=40, b=40),
+        height=height,
+        template='plotly_white',
+    )
+
+    # Return as HTML div
+    return fig.to_html(
+        full_html=False,
+        include_plotlyjs='cdn',
+        config={'responsive': True, 'displayModeBar': False}
+    )

@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}{{ chart_type.name }} - {{ chart_type.library|title }}{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-6xl px-6 py-12">
+    <!-- Breadcrumb -->
+    <nav class="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400 mb-8">
+        <a href="{% url 'gallery:home' %}" class="hover:text-slate-900 dark:hover:text-white transition-colors">Home</a>
+        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg>
+        <a href="{% url 'gallery:gallery_list' %}"
+            class="hover:text-slate-900 dark:hover:text-white transition-colors">Gallery</a>
+        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg>
+        <a href="{% url 'gallery:category_detail' chart_type.category.slug %}"
+            class="hover:text-slate-900 dark:hover:text-white transition-colors">{{ chart_type.category.name }}</a>
+        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg>
+        <span class="text-slate-900 dark:text-white">{{ chart_type.name }}</span>
+    </nav>
+
+    <!-- Header -->
+    <div class="mb-10">
+        <div class="flex items-center gap-3 mb-2">
+            <span
+                class="inline-flex items-center px-2.5 py-1 text-xs font-medium rounded
+                {% if chart_type.library == 'matplotlib' %}bg-blue-100 dark:bg-blue-500/20 text-blue-700 dark:text-blue-400{% else %}bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400{% endif %}">
+                {{ chart_type.library }}
+            </span>
+            <h1 class="text-3xl font-bold text-slate-900 dark:text-white">{{ chart_type.name }}</h1>
+        </div>
+        {% if chart_type.description %}
+        <p class="text-slate-600 dark:text-slate-400">{{ chart_type.description }}</p>
+        {% endif %}
+        <p class="text-sm text-slate-500 dark:text-slate-500 mt-2">{{ examples.count }} example{{ examples.count|pluralize }}</p>
+    </div>
+
+    <!-- Examples Grid -->
+    {% if examples %}
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for example in examples %}
+        <a href="{% url 'gallery:chart_detail' example.slug %}"
+            class="group block bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl overflow-hidden hover:border-slate-400 dark:hover:border-slate-600 hover:shadow-lg transition-all duration-200">
+
+            <!-- Chart Preview -->
+            <div class="aspect-[4/3] bg-slate-50 dark:bg-slate-900 p-4 flex items-center justify-center"
+                hx-get="{% url 'gallery:chart_preview' example.pk %}" hx-trigger="intersect once" hx-swap="innerHTML">
+                <div class="animate-pulse flex flex-col items-center gap-2">
+                    <svg class="h-8 w-8 text-slate-300 dark:text-slate-600" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                            d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                            d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" />
+                    </svg>
+                    <span class="text-xs text-slate-400 dark:text-slate-500">Loading...</span>
+                </div>
+            </div>
+
+            <!-- Info -->
+            <div class="p-4 border-t border-slate-200 dark:border-slate-700">
+                <h3
+                    class="font-medium text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                    {{ example.title }}
+                </h3>
+                {% if example.description %}
+                <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 line-clamp-2">
+                    {{ example.description }}
+                </p>
+                {% endif %}
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-16">
+        <svg class="mx-auto h-12 w-12 text-slate-400 dark:text-slate-600" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+        <h3 class="mt-4 text-lg font-medium text-slate-900 dark:text-white">No examples yet</h3>
+        <p class="mt-1 text-slate-600 dark:text-slate-400">Examples for this chart type will be added soon.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

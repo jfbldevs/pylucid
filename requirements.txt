@@ -1,0 +1,31 @@
+# Django Core
+Django>=5.1,<6.0
+django-environ>=0.11.2
+
+# Database
+psycopg[binary]>=3.2.0
+
+# Cache & Async
+redis>=5.0.0
+django-redis>=5.4.0
+celery>=5.4.0
+
+# Frontend
+django-tailwind>=3.8.0
+django-htmx>=1.19.0
+
+# Charting Libraries
+matplotlib>=3.9.0
+plotly>=5.24.0
+kaleido>=0.2.1
+
+# Code Highlighting
+Pygments>=2.18.0
+
+# Development
+django-debug-toolbar>=4.4.0
+
+# Production
+gunicorn>=23.0.0
+whitenoise>=6.7.0
+scipy
