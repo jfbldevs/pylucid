@@ -116,3 +116,95 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     line-height: inherit !important;
     font-family: inherit !important;
 }
+
+/* ============================================
+   PyLucid Home Page Styles
+   ============================================ */
+
+/* Neon color utilities */
+.text-neon-cyan { color: #27D3F5; }
+.text-neon-coral { color: #F5276C; }
+.text-neon-mint { color: #27F5B0; }
+.text-neon-blue { color: #276CF5; }
+.text-neon-purple { color: #4927F5; }
+.text-neon-amber { color: #F5B027; }
+.text-neon-orange { color: #F54927; }
+.text-neon-lime { color: #6CF527; }
+.text-neon-pink { color: #F527B0; }
+
+.bg-neon-cyan { background-color: #27D3F5; }
+.bg-neon-coral { background-color: #F5276C; }
+.bg-neon-mint { background-color: #27F5B0; }
+.bg-neon-blue { background-color: #276CF5; }
+.bg-neon-purple { background-color: #4927F5; }
+
+/* Gradient text */
+.gradient-text {
+    background: linear-gradient(135deg, #F5276C, #27D3F5, #6CF527);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Card glow effect */
+.card-glow:hover {
+    box-shadow: 0 0 40px rgba(39, 211, 245, 0.15);
+}
+
+/* Animated orbs */
+@keyframes float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    25% { transform: translate(10px, -20px) scale(1.05); }
+    50% { transform: translate(-5px, 10px) scale(0.95); }
+    75% { transform: translate(-15px, -10px) scale(1.02); }
+}
+
+@keyframes pulse-glow {
+    0%, 100% { opacity: 0.4; filter: blur(60px); }
+    50% { opacity: 0.7; filter: blur(80px); }
+}
+
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.orb-1 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, #F5276C 0%, transparent 70%);
+    top: -100px;
+    left: -100px;
+    animation: float 8s ease-in-out infinite, pulse-glow 4s ease-in-out infinite;
+}
+
+.orb-2 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, #27D3F5 0%, transparent 70%);
+    top: 50%;
+    right: -150px;
+    animation: float 10s ease-in-out infinite reverse, pulse-glow 5s ease-in-out infinite;
+    animation-delay: -2s;
+}
+
+.orb-3 {
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, #6CF527 0%, transparent 70%);
+    bottom: -50px;
+    left: 30%;
+    animation: float 12s ease-in-out infinite, pulse-glow 6s ease-in-out infinite;
+    animation-delay: -4s;
+}
+
+.orb-4 {
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, #4927F5 0%, transparent 70%);
+    top: 20%;
+    left: 50%;
+    animation: float 9s ease-in-out infinite reverse, pulse-glow 4.5s ease-in-out infinite;
+    animation-delay: -1s;
+}

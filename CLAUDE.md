@@ -120,27 +120,72 @@ All charts must follow these principles:
 
 ### CRITICAL: Custom Colormaps Only
 **NEVER use default matplotlib colormaps** like `viridis`, `plasma`, `RdYlGn`, `Blues`, `Greens`, `hot`, `coolwarm`, etc.
+**NEVER use default matplotlib colors** like `C0`, `C1`, `tab:blue`, `tab:orange`, etc.
 
-**ALWAYS create custom colormaps** using `LinearSegmentedColormap.from_list()`:
+**ALWAYS create custom colormaps** using `LinearSegmentedColormap.from_list()` with the modern neon palette.
 
+### Modern Neon Color Palette (PRIMARY - USE THESE)
+```python
+# Primary neon colors - USE THESE for all charts
+NEON_PALETTE = {
+    'coral': '#F5276C',
+    'orange': '#F54927',
+    'amber': '#F5B027',
+    'cyan': '#27D3F5',
+    'mint': '#27F5B0',
+    'lime': '#6CF527',
+    'purple': '#4927F5',
+    'blue': '#276CF5',
+    'yellow_lime': '#D3F527',
+    'dark_red': '#9C2007',
+    'red': '#C82909',
+    'yellow': '#F5D327',
+    'pink': '#F527B0',
+    'deep_purple': '#5314E6',
+    'dark': '#020B14',
+}
+
+# All colors as list for easy access
+NEON_COLORS = [
+    '#F5276C', '#F54927', '#F5B027', '#27D3F5', '#27F5B0',
+    '#6CF527', '#4927F5', '#276CF5', '#D3F527', '#9C2007',
+    '#C82909', '#F5D327', '#F527B0', '#5314E6', '#020B14'
+]
+```
+
+### Example Gradient Combinations
 ```python
 from matplotlib.colors import LinearSegmentedColormap
 
+# Warm gradients
+coral_to_amber = ['#F5276C', '#F54927', '#F5B027']
+fire_gradient = ['#9C2007', '#C82909', '#F54927', '#F5B027']
+
+# Cool gradients
+cyan_to_purple = ['#27D3F5', '#276CF5', '#4927F5']
+mint_to_blue = ['#27F5B0', '#27D3F5', '#276CF5']
+
+# Vibrant gradients
+lime_to_cyan = ['#6CF527', '#27F5B0', '#27D3F5']
+pink_to_purple = ['#F527B0', '#5314E6', '#4927F5']
+
+# Multi-color gradients (use sparingly, not "payaso"/clownish)
+rainbow_subtle = ['#276CF5', '#27D3F5', '#6CF527', '#F5D327', '#F5276C']
+
+# Usage
+cmap = LinearSegmentedColormap.from_list('custom', coral_to_amber, N=256)
+```
+
+### Legacy Palettes (still valid)
+```python
 # Dark theme palettes
 cyan_magenta = ['#0a0a0f', '#1a1a3f', '#06b6d4', '#ec4899']
 neon_green = ['#0a0a0f', '#0d2818', '#22c55e', '#4ade80']
 purple_gold = ['#0a0a0f', '#2d1b4e', '#8b5cf6', '#f59e0b']
-fire = ['#0a0a0f', '#7f1d1d', '#ef4444', '#fbbf24']
-ocean = ['#0a0a0f', '#0c4a6e', '#0891b2', '#22d3ee']
-matrix = ['#0a0a0f', '#052e16', '#22c55e', '#86efac']
 
 # Light theme palettes
 light_blue = ['#ffffff', '#dbeafe', '#3b82f6', '#1e40af']
 light_green = ['#ffffff', '#dcfce7', '#22c55e', '#15803d']
-light_purple = ['#ffffff', '#ede9fe', '#8b5cf6', '#6d28d9']
-
-# Usage
-cmap = LinearSegmentedColormap.from_list('custom', cyan_magenta, N=256)
 ```
 
 ### Color Palette Reference

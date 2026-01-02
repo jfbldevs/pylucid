@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PyLucid - Home Prototype</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        neon: {
+                            coral: '#F5276C',
+                            orange: '#F54927',
+                            amber: '#F5B027',
+                            cyan: '#27D3F5',
+                            mint: '#27F5B0',
+                            lime: '#6CF527',
+                            purple: '#4927F5',
+                            blue: '#276CF5',
+                            yellow: '#D3F527',
+                            pink: '#F527B0',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-text {
+            background: linear-gradient(135deg, #F5276C, #27D3F5, #6CF527);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .card-glow:hover {
+            box-shadow: 0 0 40px rgba(39, 211, 245, 0.15);
+        }
+
+        /* Animated orbs */
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(10px, -20px) scale(1.05); }
+            50% { transform: translate(-5px, 10px) scale(0.95); }
+            75% { transform: translate(-15px, -10px) scale(1.02); }
+        }
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.4; filter: blur(60px); }
+            50% { opacity: 0.7; filter: blur(80px); }
+        }
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .orb-1 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, #F5276C 0%, transparent 70%);
+            top: -100px;
+            left: -100px;
+            animation: float 8s ease-in-out infinite, pulse-glow 4s ease-in-out infinite;
+        }
+        .orb-2 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, #27D3F5 0%, transparent 70%);
+            top: 50%;
+            right: -150px;
+            animation: float 10s ease-in-out infinite reverse, pulse-glow 5s ease-in-out infinite;
+            animation-delay: -2s;
+        }
+        .orb-3 {
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, #6CF527 0%, transparent 70%);
+            bottom: -50px;
+            left: 30%;
+            animation: float 12s ease-in-out infinite, pulse-glow 6s ease-in-out infinite;
+            animation-delay: -4s;
+        }
+        .orb-4 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, #4927F5 0%, transparent 70%);
+            top: 20%;
+            left: 50%;
+            animation: float 9s ease-in-out infinite reverse, pulse-glow 4.5s ease-in-out infinite;
+            animation-delay: -1s;
+        }
+    </style>
+</head>
+<body class="bg-white dark:bg-[#0a0a0f] text-slate-900 dark:text-white antialiased">
+
+    <!-- NAVBAR -->
+    <nav class="fixed top-0 inset-x-0 z-50 border-b border-slate-200 dark:border-white/5 bg-white/80 dark:bg-[#0a0a0f]/80 backdrop-blur-xl">
+        <div class="mx-auto max-w-7xl px-6 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2 text-xl font-bold tracking-tight">
+                <svg class="h-7 w-7 text-neon-cyan" viewBox="0 0 32 32" fill="none">
+                    <rect x="2" y="8" width="6" height="18" rx="1" fill="currentColor" opacity="0.9" />
+                    <rect x="10" y="4" width="6" height="22" rx="1" fill="currentColor" opacity="0.7" />
+                    <rect x="18" y="12" width="6" height="14" rx="1" fill="currentColor" opacity="0.5" />
+                    <rect x="26" y="6" width="4" height="20" rx="1" fill="currentColor" opacity="0.3" />
+                </svg>
+                <span><span class="text-neon-cyan">Py</span>Lucid</span>
+            </a>
+            <div class="flex items-center gap-8">
+                <a href="#" class="text-sm text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">Gallery</a>
+                <a href="#" class="text-sm text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">Docs</a>
+                <a href="#" class="text-sm px-4 py-2 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-lg font-medium hover:opacity-90 transition-opacity">
+                    GitHub
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="pt-32 pb-24 relative overflow-hidden">
+        <!-- Animated orbs background -->
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="orb orb-3"></div>
+            <div class="orb orb-4"></div>
+        </div>
+
+        <!-- Subtle gradient bg -->
+        <div class="absolute inset-0 bg-gradient-to-b from-neon-cyan/5 via-transparent to-transparent dark:from-neon-cyan/[0.02]"></div>
+
+        <div class="relative mx-auto max-w-7xl px-6">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-neon-cyan/10 border border-neon-cyan/20 mb-6">
+                    <span class="w-1.5 h-1.5 rounded-full bg-neon-cyan animate-pulse"></span>
+                    <span class="text-xs font-medium text-neon-cyan">500+ charts ready to use</span>
+                </div>
+
+                <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-6 leading-[1.1]">
+                    Python charts,<br>
+                    <span class="gradient-text">beautifully crafted.</span>
+                </h1>
+
+                <p class="text-lg md:text-xl text-slate-600 dark:text-slate-400 max-w-xl mb-8 leading-relaxed">
+                    Modern Matplotlib & Plotly visualizations. Dark themes, neon colors, production-ready code.
+                </p>
+
+                <div class="flex flex-wrap gap-4">
+                    <a href="#" class="inline-flex items-center gap-2 px-6 py-3 bg-neon-cyan text-[#0a0a0f] rounded-lg font-semibold hover:bg-neon-cyan/90 transition-colors">
+                        Explore Gallery
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                    </a>
+                    <a href="#" class="inline-flex items-center gap-2 px-6 py-3 border border-slate-300 dark:border-white/10 rounded-lg font-medium hover:bg-slate-100 dark:hover:bg-white/5 transition-colors">
+                        View on GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED CHARTS - Bento Grid -->
+    <section class="py-20">
+        <div class="mx-auto max-w-7xl px-6">
+            <div class="flex items-end justify-between mb-10">
+                <div>
+                    <h2 class="text-2xl md:text-3xl font-bold mb-2">Featured</h2>
+                    <p class="text-slate-500 dark:text-slate-400">Hand-picked visualizations</p>
+                </div>
+                <a href="#" class="text-sm text-neon-cyan hover:underline">View all →</a>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+                <!-- Large card -->
+                <a href="#" class="group col-span-2 row-span-2 relative aspect-square bg-slate-100 dark:bg-white/[0.02] rounded-2xl overflow-hidden border border-slate-200 dark:border-white/5 card-glow transition-all duration-300">
+                    <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg%20width%3D%22400%22%20height%3D%22400%22%20viewBox%3D%220%200%20400%20400%22%20fill%3D%22none%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Crect%20width%3D%22400%22%20height%3D%22400%22%20fill%3D%22%230a0a0f%22/%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%22300%22%20r%3D%2280%22%20fill%3D%22%23F5276C%22%20fill-opacity%3D%220.8%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22100%22%20fill%3D%22%2327D3F5%22%20fill-opacity%3D%220.8%22/%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%22280%22%20r%3D%2260%22%20fill%3D%22%236CF527%22%20fill-opacity%3D%220.8%22/%3E%3C/svg%3E')] bg-cover bg-center"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+                        <span class="text-xs text-neon-cyan font-medium">matplotlib</span>
+                        <h3 class="text-white font-semibold mt-1">Bubble Chart Analysis</h3>
+                    </div>
+                </a>
+
+                <!-- Small cards -->
+                <a href="#" class="group relative aspect-square bg-slate-100 dark:bg-white/[0.02] rounded-2xl overflow-hidden border border-slate-200 dark:border-white/5 card-glow transition-all duration-300">
+                    <div class="absolute inset-0 bg-gradient-to-br from-neon-purple/20 to-neon-coral/20"></div>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="w-16 h-16 rounded-full bg-neon-coral/30 blur-xl"></div>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 p-4 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 bg-gradient-to-t from-black/80 to-transparent">
+                        <span class="text-xs text-neon-coral font-medium">plotly</span>
+                        <h3 class="text-white text-sm font-medium mt-0.5">3D Surface</h3>
+                    </div>
+                </a>
+
+                <a href="#" class="group relative aspect-square bg-slate-100 dark:bg-white/[0.02] rounded-2xl overflow-hidden border border-slate-200 dark:border-white/5 card-glow transition-all duration-300">
+                    <div class="absolute inset-0 bg-gradient-to-br from-neon-mint/20 to-neon-cyan/20"></div>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="w-16 h-16 rounded-full bg-neon-mint/30 blur-xl"></div>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 p-4 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 bg-gradient-to-t from-black/80 to-transparent">
+                        <span class="text-xs text-neon-mint font-medium">matplotlib</span>
+                        <h3 class="text-white text-sm font-medium mt-0.5">Heatmap</h3>
+                    </div>
+                </a>
+
+                <a href="#" class="group relative aspect-square bg-slate-100 dark:bg-white/[0.02] rounded-2xl overflow-hidden border border-slate-200 dark:border-white/5 card-glow transition-all duration-300">
+                    <div class="absolute inset-0 bg-gradient-to-br from-neon-amber/20 to-neon-orange/20"></div>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="w-16 h-16 rounded-full bg-neon-amber/30 blur-xl"></div>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 p-4 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 bg-gradient-to-t from-black/80 to-transparent">
+                        <span class="text-xs text-neon-amber font-medium">matplotlib</span>
+                        <h3 class="text-white text-sm font-medium mt-0.5">Bar Chart</h3>
+                    </div>
+                </a>
+
+                <a href="#" class="group relative aspect-square bg-slate-100 dark:bg-white/[0.02] rounded-2xl overflow-hidden border border-slate-200 dark:border-white/5 card-glow transition-all duration-300">
+                    <div class="absolute inset-0 bg-gradient-to-br from-neon-blue/20 to-neon-purple/20"></div>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="w-16 h-16 rounded-full bg-neon-blue/30 blur-xl"></div>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 p-4 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 bg-gradient-to-t from-black/80 to-transparent">
+                        <span class="text-xs text-neon-blue font-medium">plotly</span>
+                        <h3 class="text-white text-sm font-medium mt-0.5">Line Chart</h3>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- LIBRARIES -->
+    <section class="py-20">
+        <div class="mx-auto max-w-7xl px-6">
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Matplotlib -->
+                <a href="#" class="group p-8 rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 hover:border-neon-blue/50 transition-all duration-300">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-neon-blue/10 flex items-center justify-center">
+                            <span class="text-neon-blue font-bold text-lg">M</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold">Matplotlib</h3>
+                            <span class="text-xs text-slate-500 dark:text-slate-400">Static visualizations</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-4">
+                        Publication-quality charts. SVG export, pixel-perfect control, scientific computing ready.
+                    </p>
+                    <span class="text-neon-blue text-sm font-medium group-hover:underline">Browse 400+ charts →</span>
+                </a>
+
+                <!-- Plotly -->
+                <a href="#" class="group p-8 rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 hover:border-neon-mint/50 transition-all duration-300">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-neon-mint/10 flex items-center justify-center">
+                            <span class="text-neon-mint font-bold text-lg">P</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold">Plotly</h3>
+                            <span class="text-xs text-slate-500 dark:text-slate-400">Interactive visualizations</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-4">
+                        Web-native interactive charts. Zoom, pan, hover tooltips. Perfect for dashboards.
+                    </p>
+                    <span class="text-neon-mint text-sm font-medium group-hover:underline">Browse 100+ charts →</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="py-20 border-t border-slate-200 dark:border-white/5">
+        <div class="mx-auto max-w-7xl px-6">
+            <h2 class="text-2xl md:text-3xl font-bold mb-10">Categories</h2>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <a href="#" class="group flex items-center justify-between p-5 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 hover:border-neon-cyan/30 transition-all">
+                    <div>
+                        <h3 class="font-semibold group-hover:text-neon-cyan transition-colors">Basic Charts</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">Bar, Area, Histogram</p>
+                    </div>
+                    <span class="text-xs text-slate-400 dark:text-slate-500 bg-slate-200 dark:bg-white/5 px-2 py-1 rounded">184</span>
+                </a>
+
+                <a href="#" class="group flex items-center justify-between p-5 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 hover:border-neon-cyan/30 transition-all">
+                    <div>
+                        <h3 class="font-semibold group-hover:text-neon-cyan transition-colors">Pairwise Data</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">Scatter, Hexbin, Contour</p>
+                    </div>
+                    <span class="text-xs text-slate-400 dark:text-slate-500 bg-slate-200 dark:bg-white/5 px-2 py-1 rounded">114</span>
+                </a>
+
+                <a href="#" class="group flex items-center justify-between p-5 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 hover:border-neon-cyan/30 transition-all">
+                    <div>
+                        <h3 class="font-semibold group-hover:text-neon-cyan transition-colors">Statistical</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">Boxplot, Violin</p>
+                    </div>
+                    <span class="text-xs text-slate-400 dark:text-slate-500 bg-slate-200 dark:bg-white/5 px-2 py-1 rounded">80</span>
+                </a>
+
+                <a href="#" class="group flex items-center justify-between p-5 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 hover:border-neon-cyan/30 transition-all">
+                    <div>
+                        <h3 class="font-semibold group-hover:text-neon-cyan transition-colors">Time Series</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">Stairs, Stem, Event</p>
+                    </div>
+                    <span class="text-xs text-slate-400 dark:text-slate-500 bg-slate-200 dark:bg-white/5 px-2 py-1 rounded">55</span>
+                </a>
+
+                <a href="#" class="group flex items-center justify-between p-5 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 hover:border-neon-cyan/30 transition-all">
+                    <div>
+                        <h3 class="font-semibold group-hover:text-neon-cyan transition-colors">Part-to-Whole</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">Pie, Donut</p>
+                    </div>
+                    <span class="text-xs text-slate-400 dark:text-slate-500 bg-slate-200 dark:bg-white/5 px-2 py-1 rounded">6</span>
+                </a>
+
+                <a href="#" class="group flex items-center justify-between p-5 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 hover:border-neon-cyan/30 transition-all">
+                    <div>
+                        <h3 class="font-semibold group-hover:text-neon-cyan transition-colors">3D Charts</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">Bar3D, Surface, Fill</p>
+                    </div>
+                    <span class="text-xs text-slate-400 dark:text-slate-500 bg-slate-200 dark:bg-white/5 px-2 py-1 rounded">55</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-24">
+        <div class="mx-auto max-w-7xl px-6">
+            <div class="relative rounded-3xl bg-gradient-to-br from-neon-cyan/10 via-neon-purple/10 to-neon-coral/10 border border-white/5 p-12 md:p-16 text-center overflow-hidden">
+                <div class="absolute top-0 right-0 w-96 h-96 bg-neon-cyan/10 rounded-full blur-[100px]"></div>
+                <div class="absolute bottom-0 left-0 w-96 h-96 bg-neon-coral/10 rounded-full blur-[100px]"></div>
+
+                <div class="relative">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Ready to build?</h2>
+                    <p class="text-slate-500 dark:text-slate-400 mb-8 max-w-md mx-auto">
+                        Find the perfect chart, copy the code, make it yours.
+                    </p>
+                    <a href="#" class="inline-flex items-center gap-2 px-8 py-4 bg-white dark:bg-white text-slate-900 rounded-xl font-semibold hover:opacity-90 transition-opacity">
+                        Start Exploring
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-12 border-t border-slate-200 dark:border-white/5">
+        <div class="mx-auto max-w-7xl px-6">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <a href="#" class="flex items-center gap-2 text-xl font-bold">
+                    <svg class="h-6 w-6 text-neon-cyan" viewBox="0 0 32 32" fill="none">
+                        <rect x="2" y="8" width="6" height="18" rx="1" fill="currentColor" opacity="0.9" />
+                        <rect x="10" y="4" width="6" height="22" rx="1" fill="currentColor" opacity="0.7" />
+                        <rect x="18" y="12" width="6" height="14" rx="1" fill="currentColor" opacity="0.5" />
+                        <rect x="26" y="6" width="4" height="20" rx="1" fill="currentColor" opacity="0.3" />
+                    </svg>
+                    <span><span class="text-neon-cyan">Py</span>Lucid</span>
+                </a>
+                <div class="flex items-center gap-6 text-sm text-slate-500 dark:text-slate-400">
+                    <a href="#" class="hover:text-slate-900 dark:hover:text-white transition-colors">Gallery</a>
+                    <a href="#" class="hover:text-slate-900 dark:hover:text-white transition-colors">GitHub</a>
+                    <a href="#" class="hover:text-slate-900 dark:hover:text-white transition-colors">Twitter</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'd' || e.key === 'D') {
+                document.documentElement.classList.toggle('dark');
+            }
+        });
+    </script>
+</body>
+</html>

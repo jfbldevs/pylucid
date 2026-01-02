@@ -68,22 +68,22 @@
     {% block extra_css %}{% endblock %}
 </head>
 
-<body class="bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased" hx-boost="true">
+<body class="bg-white dark:bg-[#0a0a0f] text-slate-900 dark:text-slate-100 antialiased" hx-boost="true">
     <!-- Navigation -->
     <header
-        class="sticky top-0 z-50 w-full border-b border-slate-300 dark:border-slate-800 bg-white/80 dark:bg-slate-950/80 backdrop-blur-sm">
-        <nav class="mx-auto max-w-6xl px-6">
-            <div class="flex h-14 items-center justify-between">
+        class="sticky top-0 z-50 w-full border-b border-slate-200 dark:border-white/5 bg-white/80 dark:bg-[#0a0a0f]/80 backdrop-blur-xl">
+        <nav class="mx-auto max-w-7xl px-6">
+            <div class="flex h-16 items-center justify-between">
                 <!-- Logo -->
                 <a href="{% url 'gallery:home' %}"
-                    class="flex items-center gap-2.5 font-semibold text-lg tracking-tight">
-                    <svg class="h-7 w-7 text-indigo-500" viewBox="0 0 32 32" fill="none">
+                    class="flex items-center gap-2.5 font-bold text-xl tracking-tight">
+                    <svg class="h-7 w-7 text-neon-cyan" viewBox="0 0 32 32" fill="none">
                         <rect x="2" y="8" width="6" height="18" rx="1" fill="currentColor" opacity="0.9" />
                         <rect x="10" y="4" width="6" height="22" rx="1" fill="currentColor" opacity="0.7" />
                         <rect x="18" y="12" width="6" height="14" rx="1" fill="currentColor" opacity="0.5" />
                         <rect x="26" y="6" width="4" height="20" rx="1" fill="currentColor" opacity="0.3" />
                     </svg>
-                    <span>PyLucid</span>
+                    <span><span class="text-neon-cyan">Py</span>Lucid</span>
                 </a>
 
                 <!-- Center Nav -->
@@ -154,49 +154,24 @@
     </main>
 
     <!-- Footer -->
-    <footer class="border-t border-slate-300 dark:border-slate-800 mt-auto">
-        <div class="mx-auto max-w-6xl px-6 py-10">
-            <div class="flex flex-col md:flex-row justify-between items-start gap-8">
-                <div class="max-w-xs">
-                    <div class="flex items-center gap-2 mb-3">
-                        <svg class="h-6 w-6 text-indigo-500" viewBox="0 0 32 32" fill="none">
-                            <rect x="2" y="8" width="6" height="18" rx="1" fill="currentColor" opacity="0.9" />
-                            <rect x="10" y="4" width="6" height="22" rx="1" fill="currentColor" opacity="0.7" />
-                            <rect x="18" y="12" width="6" height="14" rx="1" fill="currentColor" opacity="0.5" />
-                            <rect x="26" y="6" width="4" height="20" rx="1" fill="currentColor" opacity="0.3" />
-                        </svg>
-                        <span class="font-semibold">PyLucid</span>
-                    </div>
-                    <p class="text-sm text-slate-600 dark:text-slate-400">
-                        Beautiful data visualization with Python. Modern charts, clean code.
-                    </p>
+    <footer class="border-t border-slate-200 dark:border-white/5 mt-auto">
+        <div class="mx-auto max-w-7xl px-6 py-12">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <a href="{% url 'gallery:home' %}" class="flex items-center gap-2 text-xl font-bold">
+                    <svg class="h-6 w-6 text-neon-cyan" viewBox="0 0 32 32" fill="none">
+                        <rect x="2" y="8" width="6" height="18" rx="1" fill="currentColor" opacity="0.9" />
+                        <rect x="10" y="4" width="6" height="22" rx="1" fill="currentColor" opacity="0.7" />
+                        <rect x="18" y="12" width="6" height="14" rx="1" fill="currentColor" opacity="0.5" />
+                        <rect x="26" y="6" width="4" height="20" rx="1" fill="currentColor" opacity="0.3" />
+                    </svg>
+                    <span><span class="text-neon-cyan">Py</span>Lucid</span>
+                </a>
+                <div class="flex items-center gap-6 text-sm text-slate-500 dark:text-slate-400">
+                    <a href="{% url 'gallery:gallery_list' %}" class="hover:text-slate-900 dark:hover:text-white transition-colors">Gallery</a>
+                    <a href="{% url 'gallery:gallery_list' %}?library=matplotlib" class="hover:text-slate-900 dark:hover:text-white transition-colors">Matplotlib</a>
+                    <a href="{% url 'gallery:gallery_list' %}?library=plotly" class="hover:text-slate-900 dark:hover:text-white transition-colors">Plotly</a>
+                    <a href="https://github.com" target="_blank" rel="noopener" class="hover:text-slate-900 dark:hover:text-white transition-colors">GitHub</a>
                 </div>
-                <div class="grid grid-cols-2 gap-12 text-sm">
-                    <div>
-                        <h4 class="font-medium text-slate-900 dark:text-white mb-3">Libraries</h4>
-                        <ul class="space-y-2 text-slate-600 dark:text-slate-400">
-                            <li><a href="{% url 'gallery:gallery_list' %}?library=matplotlib"
-                                    class="hover:text-slate-900 dark:hover:text-white transition-colors">Matplotlib</a>
-                            </li>
-                            <li><a href="{% url 'gallery:gallery_list' %}?library=plotly"
-                                    class="hover:text-slate-900 dark:hover:text-white transition-colors">Plotly</a></li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h4 class="font-medium text-slate-900 dark:text-white mb-3">Resources</h4>
-                        <ul class="space-y-2 text-slate-600 dark:text-slate-400">
-                            <li><a href="{% url 'gallery:gallery_list' %}"
-                                    class="hover:text-slate-900 dark:hover:text-white transition-colors">Gallery</a>
-                            </li>
-                            <li><a href="https://github.com"
-                                    class="hover:text-slate-900 dark:hover:text-white transition-colors">GitHub</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div
-                class="mt-10 pt-6 border-t border-slate-300 dark:border-slate-800 text-center text-sm text-slate-600 dark:text-slate-400">
-                Built with Django, TailwindCSS & HTMX
             </div>
         </div>
     </footer>
