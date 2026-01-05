@@ -113,10 +113,42 @@ Individual chart implementation with code
 All charts must follow these principles:
 
 ### Visual Style
-- **Dark backgrounds:** `#0a0a0f`, `#0d1117`, `#1a1a2e` (never default gray/white)
-- **Light backgrounds:** `#ffffff` with `#1f2937` text (for light theme variants)
+- **Dark backgrounds:** `#0a0a0f`, `#0d1117`, `#1a1a2e`
+- **Light backgrounds:** `#ffffff` with `#1f2937` text
 - **Glow effects:** Use `shadow` parameter or plot twice (thick alpha + thin solid)
 - **No default styles:** Always customize facecolor, spine colors, tick colors, fonts
+
+### CRITICAL: Theme Distribution Rule
+**When creating multiple charts, ALWAYS alternate between dark and light themes (50/50 split).**
+
+- If creating 20 charts: 10 dark theme + 10 light theme
+- If creating 10 charts: 5 dark theme + 5 light theme
+- If creating an odd number (e.g., 15): 8 dark + 7 light (or 7 dark + 8 light)
+
+**Dark theme settings:**
+```python
+fig, ax = plt.subplots(figsize=(10, 6), facecolor='#0a0a0f')
+ax.set_facecolor('#0a0a0f')
+ax.tick_params(colors='#888888')
+ax.set_xlabel('Label', color='white')
+ax.set_title('Title', color='white')
+for spine in ax.spines.values():
+    spine.set_color('#333333')
+```
+
+**Light theme settings:**
+```python
+fig, ax = plt.subplots(figsize=(10, 6), facecolor='#ffffff')
+ax.set_facecolor('#ffffff')
+ax.tick_params(colors='#374151')
+ax.set_xlabel('Label', color='#1f2937')
+ax.set_title('Title', color='#1f2937')
+for spine in ax.spines.values():
+    spine.set_color('#e5e7eb')
+ax.yaxis.grid(True, color='#f3f4f6', linewidth=0.5)
+```
+
+**Both themes use the same neon color palette for data visualization.**
 
 ### CRITICAL: Custom Colormaps Only
 **NEVER use default matplotlib colormaps** like `viridis`, `plasma`, `RdYlGn`, `Blues`, `Greens`, `hot`, `coolwarm`, etc.
