@@ -25,14 +25,7 @@
 
     <!-- Header -->
     <div class="mb-10">
-        <div class="flex items-center gap-3 mb-2">
-            <span
-                class="inline-flex items-center px-2.5 py-1 text-xs font-medium rounded
-                {% if chart_type.library == 'matplotlib' %}bg-blue-100 dark:bg-blue-500/20 text-blue-700 dark:text-blue-400{% else %}bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400{% endif %}">
-                {{ chart_type.library }}
-            </span>
-            <h1 class="text-3xl font-bold text-slate-900 dark:text-white">{{ chart_type.name }}</h1>
-        </div>
+        <h1 class="text-3xl font-bold text-slate-900 dark:text-white mb-2">{{ chart_type.name }}</h1>
         {% if chart_type.description %}
         <p class="text-slate-600 dark:text-slate-400">{{ chart_type.description }}</p>
         {% endif %}

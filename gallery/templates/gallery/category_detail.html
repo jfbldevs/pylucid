@@ -36,14 +36,7 @@
             <!-- Header -->
             <div class="px-5 py-4 border-b border-slate-300 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50">
                 <div class="flex items-center justify-between">
-                    <div class="flex items-center gap-3">
-                        <span
-                            class="inline-flex items-center px-2 py-0.5 text-xs font-medium rounded
-                            {% if chart_type.library == 'matplotlib' %}bg-blue-100 dark:bg-blue-500/20 text-blue-700 dark:text-blue-400{% else %}bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400{% endif %}">
-                            {{ chart_type.library }}
-                        </span>
-                        <h2 class="text-lg font-semibold text-slate-900 dark:text-white">{{ chart_type.name }}</h2>
-                    </div>
+                    <h2 class="text-lg font-semibold text-slate-900 dark:text-white">{{ chart_type.name }}</h2>
                     <a href="{% url 'gallery:chart_type_detail' chart_type.slug %}"
                         class="text-xs text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
                         {{ chart_type.examples.count }} example{{ chart_type.examples.count|pluralize }} →

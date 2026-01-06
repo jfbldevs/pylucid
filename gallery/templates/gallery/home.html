@@ -18,7 +18,7 @@
         <div class="max-w-3xl">
             <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#27D3F5]/10 border border-[#27D3F5]/20 mb-6">
                 <span class="w-1.5 h-1.5 rounded-full bg-neon-cyan animate-pulse"></span>
-                <span class="text-xs font-medium text-neon-cyan">500+ charts ready to use</span>
+                <span class="text-xs font-medium text-neon-cyan">1400+ charts ready to use</span>
             </div>
 
             <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-6 leading-[1.1]">
@@ -27,7 +27,7 @@
             </h1>
 
             <p class="text-lg md:text-xl text-slate-600 dark:text-slate-400 max-w-xl mb-8 leading-relaxed">
-                Modern Matplotlib & Plotly visualizations. Dark themes, neon colors, production-ready code.
+                Modern data visualizations with dark themes, neon colors, and production-ready code.
             </p>
 
             <div class="flex flex-wrap gap-4">
@@ -74,7 +74,7 @@
 
                 <!-- Title overlay -->
                 <div class="absolute inset-x-0 bottom-0 p-{% if forloop.first %}6{% else %}4{% endif %} bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <span class="text-xs text-neon-cyan font-medium">{{ chart.chart_type.library }}</span>
+                    <span class="text-xs text-neon-cyan font-medium">{{ chart.chart_type.name }}</span>
                     <h3 class="text-white {% if forloop.first %}font-semibold mt-1{% else %}text-sm font-medium mt-0.5{% endif %}">{{ chart.title }}</h3>
                 </div>
             </a>
@@ -87,47 +87,6 @@
             <div class="aspect-square bg-slate-100 dark:bg-white/[0.02] rounded-2xl border border-slate-200 dark:border-white/5"></div>
             {% endfor %}
             {% endfor %}
-        </div>
-    </div>
-</section>
-
-<!-- LIBRARIES -->
-<section class="py-20">
-    <div class="mx-auto max-w-7xl px-6">
-        <div class="grid md:grid-cols-2 gap-6">
-            <!-- Matplotlib -->
-            <a href="{% url 'gallery:gallery_list' %}?library=matplotlib" class="group p-8 rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 hover:border-[#276CF5]/50 transition-all duration-300">
-                <div class="flex items-center gap-4 mb-4">
-                    <div class="w-12 h-12 rounded-xl bg-[#276CF5]/10 flex items-center justify-center">
-                        <span class="text-neon-blue font-bold text-lg">M</span>
-                    </div>
-                    <div>
-                        <h3 class="text-xl font-bold">Matplotlib</h3>
-                        <span class="text-xs text-slate-500 dark:text-slate-400">Static visualizations</span>
-                    </div>
-                </div>
-                <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-4">
-                    Publication-quality charts. SVG export, pixel-perfect control, scientific computing ready.
-                </p>
-                <span class="text-neon-blue text-sm font-medium group-hover:underline">Browse charts →</span>
-            </a>
-
-            <!-- Plotly -->
-            <a href="{% url 'gallery:gallery_list' %}?library=plotly" class="group p-8 rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 hover:border-[#27F5B0]/50 transition-all duration-300">
-                <div class="flex items-center gap-4 mb-4">
-                    <div class="w-12 h-12 rounded-xl bg-[#27F5B0]/10 flex items-center justify-center">
-                        <span class="text-neon-mint font-bold text-lg">P</span>
-                    </div>
-                    <div>
-                        <h3 class="text-xl font-bold">Plotly</h3>
-                        <span class="text-xs text-slate-500 dark:text-slate-400">Interactive visualizations</span>
-                    </div>
-                </div>
-                <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-4">
-                    Web-native interactive charts. Zoom, pan, hover tooltips. Perfect for dashboards.
-                </p>
-                <span class="text-neon-mint text-sm font-medium group-hover:underline">Browse charts →</span>
-            </a>
         </div>
     </div>
 </section>
@@ -145,11 +104,7 @@
                     <p class="text-sm text-slate-500 dark:text-slate-400">{{ category.chart_types.count }} chart type{{ category.chart_types.count|pluralize }}</p>
                 </div>
                 <span class="text-xs text-slate-400 dark:text-slate-500 bg-slate-200 dark:bg-white/5 px-2 py-1 rounded">
-                    {% with total=0 %}
-                    {% for ct in category.chart_types.all %}
-                    {% endfor %}
                     {{ category.chart_types.count }}
-                    {% endwith %}
                 </span>
             </a>
             {% endfor %}

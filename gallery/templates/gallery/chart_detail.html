@@ -21,14 +21,7 @@
 
     <!-- Header -->
     <div class="mb-8">
-        <div class="flex flex-wrap items-center gap-2 mb-3">
-            <span
-                class="inline-flex items-center px-2.5 py-1 text-xs font-medium rounded-md
-                {% if chart.chart_type.library == 'matplotlib' %}bg-blue-100 dark:bg-blue-500/20 text-blue-700 dark:text-blue-400{% else %}bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400{% endif %}">
-                {{ chart.chart_type.library }}
-            </span>
-            <span class="text-sm text-slate-600 dark:text-slate-400">{{ chart.chart_type.name }}</span>
-        </div>
+        <span class="text-sm text-slate-600 dark:text-slate-400 mb-3 block">{{ chart.chart_type.name }}</span>
         <h1 class="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-2">{{ chart.title }}</h1>
         {% if chart.description %}
         <p class="text-slate-600 dark:text-slate-400">{{ chart.description }}</p>
@@ -62,8 +55,10 @@
                             </div>
                         </div>
                     </div>
-                    <div class="p-4 min-h-[300px] flex items-center justify-center cursor-zoom-in" onclick="openChartModal()">
-                        {{ chart_html|safe }}
+                    <div class="p-4 min-h-[300px] flex items-center justify-center">
+                        <div id="chart-container" hx-boost="false" hx-disable>
+                            {{ chart_html|safe }}
+                        </div>
                     </div>
                 </div>
             </div>
@@ -150,9 +145,8 @@
                     </svg>
                 </button>
             </div>
-            <!-- Modal Content -->
-            <div class="flex-1 p-6 overflow-auto flex items-center justify-center" id="modal-chart-container">
-                {{ chart_html|safe }}
+            <!-- Modal Content - Clone chart on open instead of duplicate -->
+            <div class="flex-1 overflow-hidden flex items-center justify-center" id="modal-chart-container">
             </div>
         </div>
     </div>
@@ -160,6 +154,7 @@
 
 <script>
     const rawCode = `{{ chart.code|escapejs }}`;
+    const isPlotly = '{{ chart.chart_type.library }}' === 'plotly';
 
     function copyCode() {
         navigator.clipboard.writeText(rawCode).then(() => {
@@ -173,14 +168,77 @@
     }
 
     function openChartModal() {
-        document.getElementById('chart-modal').classList.remove('hidden');
+        const modal = document.getElementById('chart-modal');
+        const container = document.getElementById('modal-chart-container');
+        const chartSource = document.getElementById('chart-container');
+
+        // Show modal first so we can get correct dimensions
+        modal.classList.remove('hidden');
         document.body.style.overflow = 'hidden';
+
+        if (chartSource) {
+            // For Plotly, create a new interactive chart that fills the modal
+            if (isPlotly && window.Plotly) {
+                const plotDiv = chartSource.querySelector('.plotly-graph-div');
+                if (plotDiv) {
+                    // Create a new div for the modal chart
+                    const newDiv = document.createElement('div');
+                    newDiv.style.width = '100%';
+                    newDiv.style.height = '100%';
+                    container.innerHTML = '';
+                    container.appendChild(newDiv);
+
+                    // Get container dimensions after modal is visible
+                    setTimeout(() => {
+                        const rect = container.getBoundingClientRect();
+
+                        // Clone the Plotly chart data and layout
+                        const data = JSON.parse(JSON.stringify(plotDiv.data));
+                        const layout = Object.assign({}, JSON.parse(JSON.stringify(plotDiv.layout)), {
+                            autosize: false,
+                            width: rect.width,
+                            height: rect.height,
+                            margin: { l: 70, r: 50, t: 70, b: 70 }
+                        });
+                        const config = {
+                            responsive: true,
+                            displayModeBar: true,
+                            displaylogo: false,
+                            scrollZoom: true,
+                            doubleClick: 'reset'
+                        };
+
+                        Plotly.newPlot(newDiv, data, layout, config);
+                    }, 50);
+                }
+            } else {
+                // For matplotlib, clone HTML and make image fill space
+                const img = chartSource.querySelector('img');
+                if (img) {
+                    container.innerHTML = `<img src="${img.src}" class="max-w-full max-h-full object-contain" alt="${img.alt}">`;
+                } else {
+                    container.innerHTML = chartSource.innerHTML;
+                }
+            }
+        }
     }
 
     function closeChartModal(event) {
         if (event && event.target !== event.currentTarget) return;
-        document.getElementById('chart-modal').classList.add('hidden');
+        const modal = document.getElementById('chart-modal');
+        const container = document.getElementById('modal-chart-container');
+
+        // Clean up Plotly chart to prevent memory leaks
+        if (isPlotly && window.Plotly) {
+            const plotDiv = container.querySelector('div');
+            if (plotDiv) {
+                Plotly.purge(plotDiv);
+            }
+        }
+
+        modal.classList.add('hidden');
         document.body.style.overflow = '';
+        container.innerHTML = '';
     }
 
     // Close modal with Escape key

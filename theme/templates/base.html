@@ -92,14 +92,6 @@
                         class="nav-link text-sm text-slate-700 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">
                         Gallery
                     </a>
-                    <a href="{% url 'gallery:gallery_list' %}?library=matplotlib"
-                        class="nav-link text-sm text-slate-700 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">
-                        Matplotlib
-                    </a>
-                    <a href="{% url 'gallery:gallery_list' %}?library=plotly"
-                        class="nav-link text-sm text-slate-700 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">
-                        Plotly
-                    </a>
                 </div>
 
                 <!-- Right -->
@@ -140,10 +132,6 @@
             <div class="px-6 py-4 space-y-3">
                 <a href="{% url 'gallery:gallery_list' %}"
                     class="block text-sm text-slate-600 dark:text-slate-400">Gallery</a>
-                <a href="{% url 'gallery:gallery_list' %}?library=matplotlib"
-                    class="block text-sm text-slate-600 dark:text-slate-400">Matplotlib</a>
-                <a href="{% url 'gallery:gallery_list' %}?library=plotly"
-                    class="block text-sm text-slate-600 dark:text-slate-400">Plotly</a>
             </div>
         </div>
     </header>
@@ -168,8 +156,6 @@
                 </a>
                 <div class="flex items-center gap-6 text-sm text-slate-500 dark:text-slate-400">
                     <a href="{% url 'gallery:gallery_list' %}" class="hover:text-slate-900 dark:hover:text-white transition-colors">Gallery</a>
-                    <a href="{% url 'gallery:gallery_list' %}?library=matplotlib" class="hover:text-slate-900 dark:hover:text-white transition-colors">Matplotlib</a>
-                    <a href="{% url 'gallery:gallery_list' %}?library=plotly" class="hover:text-slate-900 dark:hover:text-white transition-colors">Plotly</a>
                     <a href="https://github.com" target="_blank" rel="noopener" class="hover:text-slate-900 dark:hover:text-white transition-colors">GitHub</a>
                 </div>
             </div>
@@ -181,6 +167,168 @@
             const isDark = document.documentElement.classList.toggle('dark');
             localStorage.setItem('darkMode', isDark);
         }
+
+        // Custom lazy loading with robust scroll handling
+        (function() {
+            const loadedElements = new WeakSet();
+            let observer = null;
+
+            function loadElement(el, url) {
+                if (loadedElements.has(el)) return;
+                loadedElements.add(el);
+
+                fetch(url)
+                    .then(function(response) {
+                        if (!response.ok) throw new Error('HTTP ' + response.status);
+                        return response.text();
+                    })
+                    .then(function(html) {
+                        el.innerHTML = html;
+                        el.removeAttribute('data-lazy-url');
+                    })
+                    .catch(function(error) {
+                        console.error('Failed to load:', url, error);
+                        el.innerHTML = '<div class="text-red-500 text-xs p-2">Failed to load</div>';
+                    });
+            }
+
+            function setupObserver() {
+                if (observer) {
+                    observer.disconnect();
+                }
+
+                observer = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            const el = entry.target;
+                            const url = el.getAttribute('data-lazy-url');
+                            if (url && !loadedElements.has(el)) {
+                                loadElement(el, url);
+                                observer.unobserve(el);
+                            }
+                        }
+                    });
+                }, {
+                    rootMargin: '400px',
+                    threshold: 0
+                });
+            }
+
+            function observeAllLazyElements() {
+                if (!observer) {
+                    setupObserver();
+                }
+
+                // Find ALL elements with lazy loading markers
+                const elements = document.querySelectorAll('[hx-get][hx-trigger*="revealed"], [hx-get][hx-trigger*="intersect"], [data-lazy-url]');
+
+                elements.forEach(function(el) {
+                    if (loadedElements.has(el)) return;
+
+                    const url = el.getAttribute('hx-get') || el.getAttribute('data-lazy-url');
+                    if (!url) return;
+
+                    // Store URL in data attribute
+                    if (!el.hasAttribute('data-lazy-url')) {
+                        el.setAttribute('data-lazy-url', url);
+                        el.removeAttribute('hx-get');
+                        el.removeAttribute('hx-trigger');
+                        el.removeAttribute('hx-swap');
+                    }
+
+                    // Observe element
+                    observer.observe(el);
+                });
+            }
+
+            // Initialize immediately
+            setupObserver();
+
+            // Run when DOM is ready
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', observeAllLazyElements);
+            } else {
+                observeAllLazyElements();
+            }
+
+            // Execute Plotly scripts after HTMX swap (scripts in innerHTML don't execute)
+            let plotlyLoading = false;
+
+            function loadPlotlyAndRun(callback) {
+                if (window.Plotly) {
+                    callback();
+                    return;
+                }
+                if (plotlyLoading) {
+                    setTimeout(function() { loadPlotlyAndRun(callback); }, 100);
+                    return;
+                }
+                plotlyLoading = true;
+                const script = document.createElement('script');
+                script.src = 'https://cdn.plot.ly/plotly-3.3.0.min.js';
+                script.onload = function() {
+                    plotlyLoading = false;
+                    callback();
+                };
+                script.onerror = function() { plotlyLoading = false; };
+                document.head.appendChild(script);
+            }
+
+            function executePlotlyScripts() {
+                const chartContainer = document.getElementById('chart-container');
+                if (!chartContainer) return;
+
+                const plotlyDiv = chartContainer.querySelector('.plotly-graph-div');
+                if (!plotlyDiv) return;
+                if (plotlyDiv.children.length > 0) return; // Already rendered
+
+                const scripts = chartContainer.querySelectorAll('script');
+                let plotlyScript = null;
+
+                scripts.forEach(function(script) {
+                    const content = script.textContent || '';
+                    if (content.includes('Plotly.newPlot')) {
+                        plotlyScript = content;
+                    }
+                });
+
+                if (!plotlyScript) return;
+
+                loadPlotlyAndRun(function() {
+                    const div = document.querySelector('.plotly-graph-div');
+                    if (div && div.children.length === 0) {
+                        try { eval(plotlyScript); } catch(e) {}
+                    }
+                });
+            }
+
+            // MutationObserver to watch for plotly divs being added
+            const plotlyObserver = new MutationObserver(function(mutations) {
+                mutations.forEach(function(mutation) {
+                    mutation.addedNodes.forEach(function(node) {
+                        if (node.nodeType === 1) {
+                            if (node.classList && node.classList.contains('plotly-graph-div')) {
+                                setTimeout(executePlotlyScripts, 10);
+                            } else if (node.querySelector && node.querySelector('.plotly-graph-div')) {
+                                setTimeout(executePlotlyScripts, 10);
+                            }
+                        }
+                    });
+                });
+            });
+            plotlyObserver.observe(document.body, { childList: true, subtree: true });
+
+            // Re-initialize after HTMX boost navigation
+            document.body.addEventListener('htmx:afterSwap', function(event) {
+                // WeakSet automatically clears when elements are removed
+                // Re-scan for new lazy elements
+                setTimeout(observeAllLazyElements, 50);
+
+                // Handle Plotly scripts
+                executePlotlyScripts();
+                setTimeout(executePlotlyScripts, 100);
+            });
+        })();
     </script>
     {% block extra_js %}{% endblock %}
 </body>

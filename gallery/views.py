@@ -192,7 +192,7 @@ def _generate_matplotlib(code, namespace, preview=False):
 
 
 def _generate_plotly(code, namespace, preview=False):
-    """Generate plotly chart and return as HTML."""
+    """Generate plotly chart. Returns SVG for preview, HTML for full view."""
     import plotly.graph_objects as go
     import plotly.express as px
     import numpy as np
@@ -209,17 +209,48 @@ def _generate_plotly(code, namespace, preview=False):
     if fig is None:
         return '<div class="text-gray-500 p-4">No figure generated</div>'
 
-    # Configure layout
-    height = 300 if preview else 500
-    fig.update_layout(
-        margin=dict(l=40, r=40, t=40, b=40),
-        height=height,
-        template='plotly_white',
-    )
+    if preview:
+        # For previews: generate static SVG (works with HTMX, no JS needed)
+        fig.update_layout(
+            width=400,
+            height=280,
+            margin=dict(l=50, r=30, t=50, b=40),
+        )
+        svg_bytes = fig.to_image(format='svg')
+        svg_str = svg_bytes.decode('utf-8')
+        # Make SVG responsive - remove fixed dimensions and add viewBox-based scaling
+        import re
+        # Remove width/height attributes and add responsive styling
+        svg_str = re.sub(r'(<svg[^>]*)\s+width="[^"]*"', r'\1', svg_str)
+        svg_str = re.sub(r'(<svg[^>]*)\s+height="[^"]*"', r'\1', svg_str)
+        svg_str = re.sub(r'(<svg[^>]*)\s+style="[^"]*"', r'\1', svg_str)
+        svg_str = svg_str.replace('<svg ', '<svg style="width:100%;height:100%;max-width:100%;" ')
+        return svg_str
+    else:
+        # For full view: generate interactive HTML
+        current_layout = fig.layout
+        fig.update_layout(
+            height=480,
+            autosize=True,
+        )
 
-    # Return as HTML div
-    return fig.to_html(
-        full_html=False,
-        include_plotlyjs='cdn',
-        config={'responsive': True, 'displayModeBar': False}
-    )
+        # Set default margins only if not defined in chart code
+        if not current_layout.margin.l and not current_layout.margin.t:
+            fig.update_layout(margin=dict(l=60, r=40, t=80, b=60))
+
+        return fig.to_html(
+            full_html=False,
+            include_plotlyjs='cdn',
+            config={
+                'responsive': True,
+                'displayModeBar': True,
+                'displaylogo': False,
+                'scrollZoom': True,
+                'doubleClick': 'reset',
+                'linkText': '',
+                'showLink': False,
+                'plotlyServerURL': '',
+                'toImageButtonOptions': {'filename': 'chart'},
+                'modeBarButtonsToRemove': ['sendDataToCloud', 'editInChartStudio', 'lasso2d', 'select2d', 'hoverCompareCartesian'],
+            }
+        )

@@ -12,25 +12,6 @@
         </p>
     </div>
 
-    <!-- Filters -->
-    <div class="flex flex-wrap items-center gap-2 mb-8 pb-8 border-b border-slate-300 dark:border-slate-800">
-        <span class="text-sm text-slate-600 dark:text-slate-400 mr-2">Filter:</span>
-        <a href="{% url 'gallery:gallery_list' %}"
-            class="px-3 py-1.5 text-sm font-medium rounded-md transition-colors
-               {% if not library_filter %}bg-slate-900 dark:bg-white text-white dark:text-slate-900{% else %}text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800{% endif %}">
-            All
-        </a>
-        <a href="{% url 'gallery:gallery_list' %}?library=matplotlib"
-            class="px-3 py-1.5 text-sm font-medium rounded-md transition-colors
-               {% if library_filter == 'matplotlib' %}bg-blue-500 text-white{% else %}text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800{% endif %}">
-            Matplotlib
-        </a>
-        <a href="{% url 'gallery:gallery_list' %}?library=plotly"
-            class="px-3 py-1.5 text-sm font-medium rounded-md transition-colors
-               {% if library_filter == 'plotly' %}bg-emerald-500 text-white{% else %}text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800{% endif %}">
-            Plotly
-        </a>
-    </div>
 
     <div class="grid lg:grid-cols-4 gap-8">
         <!-- Sidebar: Chart Types -->
@@ -43,10 +24,7 @@
                     {% for ct in chart_types %}
                     <a href="#chart-type-{{ ct.slug }}"
                         class="flex items-center justify-between px-3 py-2 text-sm rounded-md text-slate-700 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors">
-                        <span class="flex items-center gap-2">
-                            <span class="w-2 h-2 rounded-full {% if ct.library == 'matplotlib' %}bg-blue-500{% else %}bg-emerald-500{% endif %}"></span>
-                            {{ ct.name }}
-                        </span>
+                        <span>{{ ct.name }}</span>
                         <span class="text-xs text-slate-500 dark:text-slate-500">{{ ct.examples.count }}</span>
                     </a>
                     {% empty %}
@@ -66,14 +44,7 @@
                     <div
                         class="px-5 py-4 bg-slate-50 dark:bg-slate-800/50 border-b border-slate-300 dark:border-slate-800">
                         <div class="flex items-center justify-between">
-                            <div class="flex items-center gap-3">
-                                <span
-                                    class="inline-flex items-center px-2 py-0.5 text-xs font-medium rounded
-                                    {% if chart_type.library == 'matplotlib' %}bg-blue-100 dark:bg-blue-500/20 text-blue-700 dark:text-blue-400{% else %}bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400{% endif %}">
-                                    {{ chart_type.library }}
-                                </span>
-                                <h3 class="font-semibold text-slate-900 dark:text-white">{{ chart_type.name }}</h3>
-                            </div>
+                            <h3 class="font-semibold text-slate-900 dark:text-white">{{ chart_type.name }}</h3>
                             <a href="{% url 'gallery:chart_type_detail' chart_type.slug %}"
                                 class="text-xs text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
                                 {{ chart_type.examples.count }} example{{ chart_type.examples.count|pluralize }} →
