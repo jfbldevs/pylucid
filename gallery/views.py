@@ -205,10 +205,21 @@ def _generate_matplotlib(code, namespace, preview=False):
     svg_content = buffer.getvalue().decode('utf-8')
     plt.close(fig)
 
-    # Remove fixed width/height attributes for responsive scaling
+    # Remove fixed width/height attributes from SVG root element only (for responsive scaling)
+    # Be careful not to remove width/height from other elements like clipPath rects
     import re
-    svg_content = re.sub(r'\s+width="[^"]*"', '', svg_content)
-    svg_content = re.sub(r'\s+height="[^"]*"', '', svg_content)
+    svg_content = re.sub(
+        r'(<svg[^>]*)\s+width="[^"]*"',
+        r'\1',
+        svg_content,
+        count=1  # Only first match (the root svg element)
+    )
+    svg_content = re.sub(
+        r'(<svg[^>]*)\s+height="[^"]*"',
+        r'\1',
+        svg_content,
+        count=1  # Only first match (the root svg element)
+    )
 
     return svg_content
 
