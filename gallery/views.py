@@ -307,4 +307,17 @@ def about(request):
 
 
 def contact(request):
+    from django.contrib import messages
+
+    if request.method == 'POST':
+        email = request.POST.get('email')
+        message_text = request.POST.get('message')
+
+        if email and message_text:
+            # For now, just show success message
+            # In production, you'd send email or save to database
+            messages.success(request, 'Thanks for reaching out! For faster response, contact us on Ko-fi.')
+        else:
+            messages.error(request, 'Please fill in all fields.')
+
     return render(request, 'gallery/contact.html')
