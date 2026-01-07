@@ -287,3 +287,24 @@ def _generate_plotly(code, namespace, preview=False):
                 'modeBarButtonsToRemove': ['sendDataToCloud', 'editInChartStudio', 'lasso2d', 'select2d', 'hoverCompareCartesian'],
             }
         )
+
+
+# Policy pages
+def privacy_policy(request):
+    return render(request, 'gallery/privacy_policy.html')
+
+
+def terms_of_service(request):
+    return render(request, 'gallery/terms_of_service.html')
+
+
+def cookie_policy(request):
+    return render(request, 'gallery/cookie_policy.html')
+
+
+def about(request):
+    return render(request, 'gallery/about.html')
+
+
+def contact(request):
+    return render(request, 'gallery/contact.html')
