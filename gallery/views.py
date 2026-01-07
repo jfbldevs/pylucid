@@ -13,11 +13,26 @@ from .models import Category, ChartExample, ChartType
 def home(request):
     categories = Category.objects.prefetch_related('chart_types__examples')
     chart_types = ChartType.objects.select_related('category').prefetch_related('examples')
-    featured_charts = ChartExample.objects.filter(is_featured=True)[:6]
+
+    # Honeycomb gallery - 14 per row x 6 rows = 84 charts (compact)
+    showcase_charts = ChartExample.objects.select_related(
+        'chart_type__category'
+    ).filter(
+        rendered_at__isnull=False  # Only rendered charts
+    ).order_by('?')[:84]  # Random selection
+
+    # Stats for home page
+    total_charts = ChartExample.objects.count()
+    total_chart_types = ChartType.objects.count()
+    total_categories = Category.objects.count()
+
     return render(request, 'gallery/home.html', {
         'categories': categories,
         'chart_types': chart_types,
-        'featured_charts': featured_charts,
+        'showcase_charts': showcase_charts,
+        'total_charts': f"{total_charts:,}",
+        'total_chart_types': total_chart_types,
+        'total_categories': total_categories,
     })
 
 
@@ -102,13 +117,8 @@ def chart_preview(request, pk):
     if not chart.is_rendered:
         chart.render_and_cache()
 
-    # For matplotlib: return img tag with static URL
-    # For plotly: read HTML from file
-    if chart.chart_type.library == 'matplotlib':
-        html = f'<img src="{chart.svg_preview_url}" class="w-full h-full object-contain" alt="{chart.title}">'
-    else:
-        with open(chart.svg_preview_path, 'r', encoding='utf-8') as f:
-            html = f.read()
+    # Return img tag - use classes that work in flex containers
+    html = f'<img src="{chart.svg_preview_url}" class="w-full h-full object-cover" alt="{chart.title}">'
 
     return HttpResponse(html)
 
