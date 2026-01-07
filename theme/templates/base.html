@@ -69,14 +69,14 @@
                 </a>
 
                 <!-- Right Nav -->
-                <div class="flex items-center gap-6">
-                    <!-- Gallery Link -->
+                <div class="flex items-center gap-4 md:gap-6">
+                    <!-- Gallery Link - Always visible -->
                     <a href="{% url 'gallery:gallery_list' %}"
-                        class="hidden md:block nav-link text-sm text-slate-700 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">
+                        class="nav-link text-sm text-slate-700 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">
                         Gallery
                     </a>
 
-                    <!-- Buy Me a Coffee -->
+                    <!-- Buy Me a Coffee - Desktop only -->
                     <a href="https://ko-fi.com/pylucid" target="_blank" rel="noopener"
                         class="hidden md:flex items-center gap-2 px-4 py-2 bg-neon-cyan/10 hover:bg-neon-cyan/20 text-neon-cyan rounded-lg transition-colors text-sm font-medium">
                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
@@ -84,16 +84,6 @@
                         </svg>
                         <span>Buy me a Coffee</span>
                     </a>
-
-                    <!-- Mobile menu -->
-                    <button type="button"
-                        class="md:hidden p-2 text-slate-600 hover:text-slate-900 dark:hover:text-white"
-                        onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
-                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M4 6h16M4 12h16M4 18h16" />
-                        </svg>
-                    </button>
                 </div>
             </div>
         </nav>
