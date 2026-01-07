@@ -1,6 +1,6 @@
 {% load static tailwind_tags %}
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth dark">
 
 <head>
     <meta charset="UTF-8">
@@ -12,16 +12,6 @@
     <script src="https://unpkg.com/htmx.org@2.0.4"></script>
     <style>
         :root {
-            --color-accent: #6366f1;
-            --color-accent-light: #818cf8;
-            --color-surface: #ffffff;
-            --color-surface-alt: #f8fafc;
-            --color-border: #e2e8f0;
-            --color-text: #0f172a;
-            --color-text-muted: #475569;
-        }
-
-        .dark {
             --color-accent: #818cf8;
             --color-accent-light: #a5b4fc;
             --color-surface: #0f172a;
@@ -55,16 +45,6 @@
             width: 100%;
         }
     </style>
-    <script>
-        // Dark mode - runs before page render to prevent flash
-        // Default to dark mode unless user explicitly chose light mode
-        (function () {
-            const darkMode = localStorage.getItem('darkMode');
-            if (darkMode !== 'false') {
-                document.documentElement.classList.add('dark');
-            }
-        })();
-    </script>
     <link rel="stylesheet" href="{% static 'css/pygments.css' %}">
     {% block extra_css %}{% endblock %}
 </head>
@@ -97,17 +77,6 @@
 
                 <!-- Right -->
                 <div class="flex items-center gap-4">
-                    <button onclick="toggleDarkMode()"
-                        class="p-2 text-slate-500 hover:text-slate-900 dark:hover:text-white rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-                        <svg class="h-5 w-5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-                        </svg>
-                        <svg class="h-5 w-5 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-                        </svg>
-                    </button>
                     <!-- Mobile menu -->
                     <button type="button"
                         class="md:hidden p-2 text-slate-600 hover:text-slate-900 dark:hover:text-white"
@@ -155,11 +124,6 @@
     </footer>
 
     <script>
-        function toggleDarkMode() {
-            const isDark = document.documentElement.classList.toggle('dark');
-            localStorage.setItem('darkMode', isDark);
-        }
-
         // Custom lazy loading with robust scroll handling
         (function() {
             const loadedElements = new WeakSet();
