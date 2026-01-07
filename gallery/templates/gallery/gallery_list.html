@@ -61,9 +61,9 @@
                         <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
                             {% for example in chart_type.examples.all|slice:":6" %}
                             <a href="{% url 'gallery:chart_detail' example.slug %}"
-                                class="group relative aspect-[4/3] bg-slate-100 dark:bg-slate-800 rounded-lg overflow-hidden">
+                                class="group relative aspect-[4/3] bg-slate-100 dark:bg-slate-800 rounded-lg overflow-hidden flex items-center justify-center p-2">
                                 <img src="{{ example.svg_preview_url }}" alt="{{ example.title }}"
-                                     class="absolute inset-0 w-full h-full object-cover" loading="lazy">
+                                     class="w-full h-full object-contain" loading="lazy">
                                 <div
                                     class="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/50 transition-colors flex items-end">
                                     <div class="p-2 w-full opacity-0 group-hover:opacity-100 transition-opacity">
