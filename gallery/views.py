@@ -210,12 +210,6 @@ def _generate_matplotlib(code, namespace, preview=False):
     svg_content = re.sub(r'\s+width="[^"]*"', '', svg_content)
     svg_content = re.sub(r'\s+height="[^"]*"', '', svg_content)
 
-    # Add CSS class to SVG for responsive sizing
-    svg_content = svg_content.replace(
-        '<svg ',
-        '<svg class="w-full h-auto rounded-lg" style="max-width:100%;" '
-    )
-
     return svg_content
 
 
