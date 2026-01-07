@@ -205,6 +205,11 @@ def _generate_matplotlib(code, namespace, preview=False):
     svg_content = buffer.getvalue().decode('utf-8')
     plt.close(fig)
 
+    # Remove fixed width/height attributes for responsive scaling
+    import re
+    svg_content = re.sub(r'\s+width="[^"]*"', '', svg_content)
+    svg_content = re.sub(r'\s+height="[^"]*"', '', svg_content)
+
     # Add CSS class to SVG for responsive sizing
     svg_content = svg_content.replace(
         '<svg ',

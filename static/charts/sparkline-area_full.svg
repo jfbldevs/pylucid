@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg class="w-full h-auto rounded-lg" style="max-width:100%;" xmlns:xlink="http://www.w3.org/1999/xlink" width="727.2pt" height="223.2pt" viewBox="0 0 727.2 223.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg class="w-full h-auto rounded-lg" style="max-width:100%;" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 727.2 223.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-01-07T20:17:42.650347</dc:date>
+    <dc:date>2026-01-07T20:24:16.374737</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -31,7 +31,7 @@ z
   <g id="axes_1">
    <g id="FillBetweenPolyCollection_1">
     <defs>
-     <path id="mcd1ca69aca" d="M 14.4 -85.34367 
+     <path id="m0c36816691" d="M 14.4 -85.34367 
 L 14.4 -23.236364 
 L 38.482759 -23.236364 
 L 62.565517 -23.236364 
@@ -96,8 +96,8 @@ L 14.4 -85.34367
 z
 " style="stroke: #f5276c; stroke-opacity: 0.3"/>
     </defs>
-    <g clip-path="url(#p3f3c5436be)">
-     <use xlink:href="#mcd1ca69aca" x="0" y="223.2" style="fill: #f5276c; fill-opacity: 0.3; stroke: #f5276c; stroke-opacity: 0.3"/>
+    <g clip-path="url(#p9f5b5ea7c7)">
+     <use xlink:href="#m0c36816691" x="0" y="223.2" style="fill: #f5276c; fill-opacity: 0.3; stroke: #f5276c; stroke-opacity: 0.3"/>
     </g>
    </g>
    <g id="line2d_1">
@@ -131,7 +131,7 @@ L 640.551724 169.442202
 L 664.634483 189.883418 
 L 688.717241 180.825844 
 L 712.8 190.448994 
-" clip-path="url(#p3f3c5436be)" style="fill: none; stroke: #f5276c; stroke-width: 2; stroke-linecap: square"/>
+" clip-path="url(#p9f5b5ea7c7)" style="fill: none; stroke: #f5276c; stroke-width: 2; stroke-linecap: square"/>
    </g>
    <g id="text_1">
     <!-- $94.76 -->
@@ -411,7 +411,7 @@ z
    </g>
    <g id="PathCollection_1">
     <defs>
-     <path id="m8ff104f4b3" d="M 0 3.872983 
+     <path id="ma62f5cbf15" d="M 0 3.872983 
 C 1.027127 3.872983 2.012324 3.464901 2.738613 2.738613 
 C 3.464901 2.012324 3.872983 1.027127 3.872983 0 
 C 3.872983 -1.027127 3.464901 -2.012324 2.738613 -2.738613 
@@ -423,16 +423,16 @@ C -2.012324 3.464901 -1.027127 3.872983 0 3.872983
 z
 " style="stroke: #ffffff"/>
     </defs>
-    <g clip-path="url(#p3f3c5436be)">
-     <use xlink:href="#m8ff104f4b3" x="14.4" y="137.85633" style="fill: #f5276c; stroke: #ffffff"/>
-     <use xlink:href="#m8ff104f4b3" x="712.8" y="190.448994" style="fill: #f5276c; stroke: #ffffff"/>
+    <g clip-path="url(#p9f5b5ea7c7)">
+     <use xlink:href="#ma62f5cbf15" x="14.4" y="137.85633" style="fill: #f5276c; stroke: #ffffff"/>
+     <use xlink:href="#ma62f5cbf15" x="712.8" y="190.448994" style="fill: #f5276c; stroke: #ffffff"/>
     </g>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="p3f3c5436be">
-   <rect x="14.4" y="14.4" width="698.4" height="194.4"/>
+  <clipPath id="p9f5b5ea7c7">
+   <rect x="14.4" y="14.4"/>
   </clipPath>
  </defs>
 </svg>
