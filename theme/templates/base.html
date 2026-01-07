@@ -69,22 +69,39 @@
                 </a>
 
                 <!-- Right Nav -->
-                <div class="flex items-center gap-4 md:gap-6">
-                    <!-- Gallery Link - Always visible -->
+                <div class="hidden md:flex items-center gap-6">
                     <a href="{% url 'gallery:gallery_list' %}"
                         class="nav-link text-sm text-slate-700 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">
                         Gallery
                     </a>
+                    <a href="{% url 'gallery:about' %}"
+                        class="nav-link text-sm text-slate-700 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">
+                        About
+                    </a>
+                    <a href="{% url 'gallery:contact' %}"
+                        class="nav-link text-sm text-slate-700 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">
+                        Contact
+                    </a>
 
-                    <!-- Buy Me a Coffee - Desktop only -->
+                    <!-- Buy Me a Coffee -->
                     <a href="https://ko-fi.com/pylucid" target="_blank" rel="noopener"
-                        class="hidden md:flex items-center gap-2 px-4 py-2 bg-neon-cyan/10 hover:bg-neon-cyan/20 text-neon-cyan rounded-lg transition-colors text-sm font-medium">
+                        class="flex items-center gap-2 px-4 py-2 bg-neon-cyan/10 hover:bg-neon-cyan/20 text-neon-cyan rounded-lg transition-colors text-sm font-medium">
                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
                             <path d="M20 3H4v10c0 2.21 1.79 4 4 4h6c2.21 0 4-1.79 4-4v-3h2c1.11 0 2-.9 2-2V5c0-1.11-.89-2-2-2zm0 5h-2V5h2v3zM4 19h16v2H4z"/>
                         </svg>
                         <span>Buy me a Coffee</span>
                     </a>
                 </div>
+
+                <!-- Mobile Menu Button -->
+                <button type="button"
+                    class="md:hidden p-2 text-slate-600 hover:text-slate-900 dark:hover:text-white"
+                    onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
             </div>
         </nav>
         <!-- Mobile menu -->
@@ -92,6 +109,10 @@
             <div class="px-6 py-4 space-y-3">
                 <a href="{% url 'gallery:gallery_list' %}"
                     class="block text-sm text-slate-600 dark:text-slate-400">Gallery</a>
+                <a href="{% url 'gallery:about' %}"
+                    class="block text-sm text-slate-600 dark:text-slate-400">About</a>
+                <a href="{% url 'gallery:contact' %}"
+                    class="block text-sm text-slate-600 dark:text-slate-400">Contact</a>
                 <a href="https://ko-fi.com/pylucid" target="_blank" rel="noopener"
                     class="flex items-center gap-2 text-sm text-neon-cyan">
                     <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
@@ -122,13 +143,9 @@
                     <span><span class="text-neon-cyan">Py</span>Lucid</span>
                 </a>
                 <div class="flex flex-wrap items-center gap-4 md:gap-6 text-sm text-slate-500 dark:text-slate-400">
-                    <a href="{% url 'gallery:gallery_list' %}" class="hover:text-slate-900 dark:hover:text-white transition-colors">Gallery</a>
-                    <a href="{% url 'gallery:about' %}" class="hover:text-slate-900 dark:hover:text-white transition-colors">About</a>
-                    <a href="{% url 'gallery:contact' %}" class="hover:text-slate-900 dark:hover:text-white transition-colors">Contact</a>
-                    <span class="hidden md:inline text-slate-300 dark:text-slate-600">•</span>
-                    <a href="{% url 'gallery:privacy_policy' %}" class="hover:text-slate-900 dark:hover:text-white transition-colors">Privacy</a>
-                    <a href="{% url 'gallery:terms_of_service' %}" class="hover:text-slate-900 dark:hover:text-white transition-colors">Terms</a>
-                    <a href="{% url 'gallery:cookie_policy' %}" class="hover:text-slate-900 dark:hover:text-white transition-colors">Cookies</a>
+                    <a href="{% url 'gallery:privacy_policy' %}" class="hover:text-slate-900 dark:hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="{% url 'gallery:terms_of_service' %}" class="hover:text-slate-900 dark:hover:text-white transition-colors">Terms of Service</a>
+                    <a href="{% url 'gallery:cookie_policy' %}" class="hover:text-slate-900 dark:hover:text-white transition-colors">Cookie Policy</a>
                 </div>
             </div>
         </div>
