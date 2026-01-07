@@ -22,10 +22,10 @@ def home(request):
 
 
 def gallery_list(request):
-    categories = Category.objects.prefetch_related('chart_types')
+    categories = Category.objects.prefetch_related('chart_types').order_by('order', 'name')
     library_filter = request.GET.get('library', '')
 
-    chart_types = ChartType.objects.select_related('category')
+    chart_types = ChartType.objects.select_related('category').order_by('category__order', 'category__name', 'order', 'name')
     if library_filter:
         chart_types = chart_types.filter(library=library_filter)
 
@@ -156,6 +156,9 @@ def _generate_matplotlib(code, namespace, preview=False):
     import matplotlib.pyplot as plt
     import numpy as np
 
+    # Clear all existing figures to ensure clean state between renders
+    plt.close('all')
+
     # Provide imports in namespace
     namespace['plt'] = plt
     namespace['np'] = np
@@ -171,8 +174,18 @@ def _generate_matplotlib(code, namespace, preview=False):
     # Execute complete code
     exec(code, namespace)
 
-    # Get figure from namespace or current figure
-    fig = namespace.get('fig') or plt.gcf()
+    # Get figure from namespace - check for seaborn FacetGrid first
+    fig = None
+
+    # Check for seaborn FacetGrid (g.fig) - common in lmplot, pairplot, etc.
+    if 'g' in namespace and hasattr(namespace['g'], 'fig'):
+        fig = namespace['g'].fig
+    # Check for explicit fig variable
+    elif 'fig' in namespace:
+        fig = namespace['fig']
+    # Fallback to current figure
+    else:
+        fig = plt.gcf()
 
     # Save to buffer as SVG
     buffer = io.BytesIO()

@@ -57,9 +57,10 @@
     </style>
     <script>
         // Dark mode - runs before page render to prevent flash
+        // Default to dark mode unless user explicitly chose light mode
         (function () {
             const darkMode = localStorage.getItem('darkMode');
-            if (darkMode === 'true' || (!darkMode && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            if (darkMode !== 'false') {
                 document.documentElement.classList.add('dark');
             }
         })();
