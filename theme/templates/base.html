@@ -25,6 +25,7 @@
         body {
             font-feature-settings: "cv02", "cv03", "cv04", "cv11";
             text-rendering: optimizeLegibility;
+            min-height: 100vh;
         }
 
         .nav-link {
@@ -50,15 +51,15 @@
     {% block extra_css %}{% endblock %}
 </head>
 
-<body class="bg-white dark:bg-[#0a0a0f] text-slate-900 dark:text-slate-100 antialiased flex flex-col min-h-screen" hx-boost="true">
+<body class="bg-white dark:bg-[#0a0a0f] text-slate-900 dark:text-slate-100 antialiased flex flex-col min-h-screen"
+    hx-boost="true">
     <!-- Navigation -->
     <header
         class="sticky top-0 z-50 w-full border-b border-slate-200 dark:border-white/5 bg-white/80 dark:bg-[#0a0a0f]/80 backdrop-blur-xl">
         <nav class="mx-auto max-w-7xl px-6">
             <div class="flex h-16 items-center justify-between">
                 <!-- Logo -->
-                <a href="{% url 'gallery:home' %}"
-                    class="flex items-center gap-2.5 font-bold text-xl tracking-tight">
+                <a href="{% url 'gallery:home' %}" class="flex items-center gap-2.5 font-bold text-xl tracking-tight">
                     <svg class="h-7 w-7 text-neon-cyan" viewBox="0 0 32 32" fill="none">
                         <rect x="2" y="8" width="6" height="18" rx="1" fill="currentColor" opacity="0.9" />
                         <rect x="10" y="4" width="6" height="22" rx="1" fill="currentColor" opacity="0.7" />
@@ -87,15 +88,15 @@
                     <a href="https://ko-fi.com/X8X31RTZYD" target="_blank" rel="noopener"
                         class="flex items-center gap-2 px-4 py-2 bg-neon-cyan/10 hover:bg-neon-cyan/20 text-neon-cyan rounded-lg transition-colors text-sm font-medium">
                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M20 3H4v10c0 2.21 1.79 4 4 4h6c2.21 0 4-1.79 4-4v-3h2c1.11 0 2-.9 2-2V5c0-1.11-.89-2-2-2zm0 5h-2V5h2v3zM4 19h16v2H4z"/>
+                            <path
+                                d="M20 3H4v10c0 2.21 1.79 4 4 4h6c2.21 0 4-1.79 4-4v-3h2c1.11 0 2-.9 2-2V5c0-1.11-.89-2-2-2zm0 5h-2V5h2v3zM4 19h16v2H4z" />
                         </svg>
                         <span>Buy me a Coffee</span>
                     </a>
                 </div>
 
                 <!-- Mobile Menu Button -->
-                <button type="button"
-                    class="md:hidden p-2 text-slate-600 hover:text-slate-900 dark:hover:text-white"
+                <button type="button" class="md:hidden p-2 text-slate-600 hover:text-slate-900 dark:hover:text-white"
                     onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
                     <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -109,14 +110,14 @@
             <div class="px-6 py-4 space-y-3">
                 <a href="{% url 'gallery:gallery_list' %}"
                     class="block text-sm text-slate-600 dark:text-slate-400">Gallery</a>
-                <a href="{% url 'gallery:about' %}"
-                    class="block text-sm text-slate-600 dark:text-slate-400">About</a>
+                <a href="{% url 'gallery:about' %}" class="block text-sm text-slate-600 dark:text-slate-400">About</a>
                 <a href="{% url 'gallery:contact' %}"
                     class="block text-sm text-slate-600 dark:text-slate-400">Contact</a>
                 <a href="https://ko-fi.com/X8X31RTZYD" target="_blank" rel="noopener"
                     class="flex items-center gap-2 text-sm text-neon-cyan">
                     <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M20 3H4v10c0 2.21 1.79 4 4 4h6c2.21 0 4-1.79 4-4v-3h2c1.11 0 2-.9 2-2V5c0-1.11-.89-2-2-2zm0 5h-2V5h2v3zM4 19h16v2H4z"/>
+                        <path
+                            d="M20 3H4v10c0 2.21 1.79 4 4 4h6c2.21 0 4-1.79 4-4v-3h2c1.11 0 2-.9 2-2V5c0-1.11-.89-2-2-2zm0 5h-2V5h2v3zM4 19h16v2H4z" />
                     </svg>
                     <span>Buy me a Coffee</span>
                 </a>
@@ -143,9 +144,12 @@
                     <span><span class="text-neon-cyan">Py</span>Lucid</span>
                 </a>
                 <div class="flex flex-wrap items-center gap-4 md:gap-6 text-sm text-slate-500 dark:text-slate-400">
-                    <a href="{% url 'gallery:privacy_policy' %}" class="hover:text-slate-900 dark:hover:text-white transition-colors">Privacy Policy</a>
-                    <a href="{% url 'gallery:terms_of_service' %}" class="hover:text-slate-900 dark:hover:text-white transition-colors">Terms of Service</a>
-                    <a href="{% url 'gallery:cookie_policy' %}" class="hover:text-slate-900 dark:hover:text-white transition-colors">Cookie Policy</a>
+                    <a href="{% url 'gallery:privacy_policy' %}"
+                        class="hover:text-slate-900 dark:hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="{% url 'gallery:terms_of_service' %}"
+                        class="hover:text-slate-900 dark:hover:text-white transition-colors">Terms of Service</a>
+                    <a href="{% url 'gallery:cookie_policy' %}"
+                        class="hover:text-slate-900 dark:hover:text-white transition-colors">Cookie Policy</a>
                 </div>
             </div>
         </div>
@@ -153,7 +157,7 @@
 
     <script>
         // Custom lazy loading with robust scroll handling
-        (function() {
+        (function () {
             const loadedElements = new WeakSet();
             let observer = null;
 
@@ -162,15 +166,15 @@
                 loadedElements.add(el);
 
                 fetch(url)
-                    .then(function(response) {
+                    .then(function (response) {
                         if (!response.ok) throw new Error('HTTP ' + response.status);
                         return response.text();
                     })
-                    .then(function(html) {
+                    .then(function (html) {
                         el.innerHTML = html;
                         el.removeAttribute('data-lazy-url');
                     })
-                    .catch(function(error) {
+                    .catch(function (error) {
                         console.error('Failed to load:', url, error);
                         el.innerHTML = '<div class="text-red-500 text-xs p-2">Failed to load</div>';
                     });
@@ -181,8 +185,8 @@
                     observer.disconnect();
                 }
 
-                observer = new IntersectionObserver(function(entries) {
-                    entries.forEach(function(entry) {
+                observer = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
                         if (entry.isIntersecting) {
                             const el = entry.target;
                             const url = el.getAttribute('data-lazy-url');
@@ -206,7 +210,7 @@
                 // Find ALL elements with lazy loading markers
                 const elements = document.querySelectorAll('[hx-get][hx-trigger*="revealed"], [hx-get][hx-trigger*="intersect"], [data-lazy-url]');
 
-                elements.forEach(function(el) {
+                elements.forEach(function (el) {
                     if (loadedElements.has(el)) return;
 
                     const url = el.getAttribute('hx-get') || el.getAttribute('data-lazy-url');
@@ -244,17 +248,17 @@
                     return;
                 }
                 if (plotlyLoading) {
-                    setTimeout(function() { loadPlotlyAndRun(callback); }, 100);
+                    setTimeout(function () { loadPlotlyAndRun(callback); }, 100);
                     return;
                 }
                 plotlyLoading = true;
                 const script = document.createElement('script');
                 script.src = 'https://cdn.plot.ly/plotly-3.3.0.min.js';
-                script.onload = function() {
+                script.onload = function () {
                     plotlyLoading = false;
                     callback();
                 };
-                script.onerror = function() { plotlyLoading = false; };
+                script.onerror = function () { plotlyLoading = false; };
                 document.head.appendChild(script);
             }
 
@@ -269,7 +273,7 @@
                 const scripts = chartContainer.querySelectorAll('script');
                 let plotlyScript = null;
 
-                scripts.forEach(function(script) {
+                scripts.forEach(function (script) {
                     const content = script.textContent || '';
                     if (content.includes('Plotly.newPlot')) {
                         plotlyScript = content;
@@ -278,18 +282,18 @@
 
                 if (!plotlyScript) return;
 
-                loadPlotlyAndRun(function() {
+                loadPlotlyAndRun(function () {
                     const div = document.querySelector('.plotly-graph-div');
                     if (div && div.children.length === 0) {
-                        try { eval(plotlyScript); } catch(e) {}
+                        try { eval(plotlyScript); } catch (e) { }
                     }
                 });
             }
 
             // MutationObserver to watch for plotly divs being added
-            const plotlyObserver = new MutationObserver(function(mutations) {
-                mutations.forEach(function(mutation) {
-                    mutation.addedNodes.forEach(function(node) {
+            const plotlyObserver = new MutationObserver(function (mutations) {
+                mutations.forEach(function (mutation) {
+                    mutation.addedNodes.forEach(function (node) {
                         if (node.nodeType === 1) {
                             if (node.classList && node.classList.contains('plotly-graph-div')) {
                                 setTimeout(executePlotlyScripts, 10);
@@ -303,7 +307,7 @@
             plotlyObserver.observe(document.body, { childList: true, subtree: true });
 
             // Re-initialize after HTMX boost navigation
-            document.body.addEventListener('htmx:afterSwap', function(event) {
+            document.body.addEventListener('htmx:afterSwap', function (event) {
                 // WeakSet automatically clears when elements are removed
                 // Re-scan for new lazy elements
                 setTimeout(observeAllLazyElements, 50);
