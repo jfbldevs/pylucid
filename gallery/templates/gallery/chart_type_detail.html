@@ -1,6 +1,61 @@
 {% extends "base.html" %}
 
-{% block title %}{{ chart_type.name }} - {{ chart_type.library|title }}{% endblock %}
+{% block title %}{{ chart_type.name }} Python Examples - {{ chart_type.library|title }} Charts | PyLucid{% endblock %}
+
+{% block meta_description %}{{ examples.count }}+ {{ chart_type.name }} examples using {{ chart_type.library|title }} in
+Python. {{ chart_type.description|default:"Copy-paste code with modern dark themes and professional aesthetics." }}{%
+endblock %}
+
+{% block og_title %}{{ chart_type.name }} - {{ chart_type.library|title }} Python Examples{% endblock %}
+{% block og_description %}All {{ chart_type.name|lower }} examples with {{ chart_type.library|title }}. Professional
+Python visualizations with copy-paste code.{% endblock %}
+
+{% block structured_data %}
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "{{ chart_type.name }} Python Examples",
+    "description": "{{ chart_type.description|default:chart_type.name }} examples using {{ chart_type.library|title }}",
+    "url": "https://pylucid.com{% url 'gallery:chart_type_detail' chart_type.slug %}",
+    "mainEntity": {
+        "@type": "ItemList",
+        "numberOfItems": "{{ examples.count }}"
+    }
+}
+</script>
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://pylucid.com/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Examples",
+            "item": "https://pylucid.com/gallery/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "{{ chart_type.category.name }}",
+            "item": "https://pylucid.com/gallery/{{ chart_type.category.slug }}/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "{{ chart_type.name }}"
+        }
+    ]
+}
+</script>
+{% endblock %}
 
 {% block content %}
 <div class="mx-auto max-w-6xl px-6 py-12">
@@ -29,7 +84,8 @@
         {% if chart_type.description %}
         <p class="text-slate-600 dark:text-slate-400">{{ chart_type.description }}</p>
         {% endif %}
-        <p class="text-sm text-slate-500 dark:text-slate-500 mt-2">{{ examples.count }} example{{ examples.count|pluralize }}</p>
+        <p class="text-sm text-slate-500 dark:text-slate-500 mt-2">{{ examples.count }} example{{
+            examples.count|pluralize }}</p>
     </div>
 
     <!-- Examples Grid -->
@@ -40,9 +96,10 @@
             class="group block bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl overflow-hidden hover:border-slate-400 dark:hover:border-slate-600 hover:shadow-lg transition-all duration-200">
 
             <!-- Chart Preview -->
-            <div class="aspect-[4/3] bg-slate-50 dark:bg-slate-900 flex items-center justify-center p-4 overflow-hidden">
+            <div
+                class="aspect-[4/3] bg-slate-50 dark:bg-slate-900 flex items-center justify-center p-4 overflow-hidden">
                 <img src="{{ example.svg_preview_url }}" alt="{{ example.title }}"
-                     class="max-w-full max-h-full object-contain" loading="lazy">
+                    class="max-w-full max-h-full object-contain" loading="lazy">
             </div>
 
             <!-- Info -->

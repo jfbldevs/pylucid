@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+
+# Sitemaps
+Sitemap: https://pylucid.com/sitemap.xml
+
+# Crawl-delay (optional, be polite to servers)
+Crawl-delay: 1
+
+# Disallow admin and internal paths
+Disallow: /jfbl_admin/
+Disallow: /htmx/
+Disallow: /static/admin/

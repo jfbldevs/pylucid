@@ -1,5 +1,38 @@
 {% extends "base.html" %}
 
+{% block title %}PyLucid - Beautiful Python Data Visualization Library | Matplotlib & Plotly Examples{% endblock %}
+
+{% block meta_description %}Explore 1,400+ Python chart examples with Matplotlib and Plotly. Copy-paste code for bar
+charts, line graphs, scatter plots, heatmaps, and more. Dark theme, neon aesthetics, 100% free.{% endblock %}
+
+{% block og_title %}PyLucid - The Ultimate Python Data Visualization Gallery{% endblock %}
+{% block og_description %}1,400+ beautiful Python charts with copy-paste code. Matplotlib, Plotly, dark themes, modern
+aesthetics. Find your chart, ship faster.{% endblock %}
+
+{% block twitter_title %}PyLucid - Beautiful Python Charts{% endblock %}
+{% block twitter_description %}1,400+ Python chart examples with Matplotlib & Plotly. Copy-paste code, dark themes,
+modern design.{% endblock %}
+
+{% block structured_data %}
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "PyLucid",
+    "url": "https://pylucid.com",
+    "description": "The largest collection of modern Python data visualization examples",
+    "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": "https://pylucid.com/gallery/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+    }
+}
+</script>
+{% endblock %}
+
 {% block content %}
 <!-- HERO -->
 <section class="pt-16 pb-24 relative overflow-hidden">
@@ -12,13 +45,17 @@
     </div>
 
     <!-- Subtle gradient bg -->
-    <div class="absolute inset-0 bg-gradient-to-b from-[#27D3F5]/5 via-transparent to-transparent dark:from-[#27D3F5]/[0.02]"></div>
+    <div
+        class="absolute inset-0 bg-gradient-to-b from-[#27D3F5]/5 via-transparent to-transparent dark:from-[#27D3F5]/[0.02]">
+    </div>
 
     <div class="relative mx-auto max-w-7xl px-6">
         <div class="max-w-3xl">
-            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#27D3F5]/10 border border-[#27D3F5]/20 mb-6">
+            <div
+                class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#27D3F5]/10 border border-[#27D3F5]/20 mb-6">
                 <span class="w-1.5 h-1.5 rounded-full bg-neon-cyan animate-pulse"></span>
-                <span class="text-xs font-medium text-neon-cyan">{{ total_charts }}+ charts • {{ total_chart_types }}+ types • Open source</span>
+                <span class="text-xs font-medium text-neon-cyan">{{ total_charts }}+ charts • {{ total_chart_types }}+
+                    types • Open source</span>
             </div>
 
             <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-6 leading-[1.1]">
@@ -27,11 +64,13 @@
             </h1>
 
             <p class="text-lg md:text-xl text-slate-600 dark:text-slate-400 max-w-xl mb-8 leading-relaxed">
-                The largest collection of modern Python charts. Dark themes, neon aesthetics, copy-paste code. Find your chart, ship faster.
+                The largest collection of modern Python charts. Dark themes, neon aesthetics, copy-paste code. Find your
+                chart, ship faster.
             </p>
 
             <div class="flex flex-wrap gap-4 mb-8">
-                <a href="{% url 'gallery:gallery_list' %}" class="inline-flex items-center gap-2 px-6 py-3 bg-neon-cyan text-[#0a0a0f] rounded-lg font-semibold hover:opacity-90 transition-opacity">
+                <a href="{% url 'gallery:gallery_list' %}"
+                    class="inline-flex items-center gap-2 px-6 py-3 bg-neon-cyan text-[#0a0a0f] rounded-lg font-semibold hover:opacity-90 transition-opacity">
                     Explore Gallery
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
@@ -44,46 +83,57 @@
                 <span class="text-sm text-slate-500 dark:text-slate-500">Share:</span>
 
                 <!-- Facebook -->
-                <a href="https://www.facebook.com/sharer/sharer.php?u=https://pylucid.com"
-                   target="_blank" rel="noopener"
-                   class="p-2 rounded-lg text-slate-500 hover:text-[#1877F2] hover:bg-[#1877F2]/10 transition-colors" title="Share on Facebook">
+                <a href="https://www.facebook.com/sharer/sharer.php?u=https://pylucid.com" target="_blank"
+                    rel="noopener"
+                    class="p-2 rounded-lg text-slate-500 hover:text-[#1877F2] hover:bg-[#1877F2]/10 transition-colors"
+                    title="Share on Facebook">
                     <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                        <path
+                            d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
                     </svg>
                 </a>
 
                 <!-- Twitter/X -->
                 <a href="https://twitter.com/intent/tweet?text=Check%20out%20PyLucid%20-%20Beautiful%20Python%20data%20visualizations%20with%20dark%20themes%20and%20neon%20colors&url=https://pylucid.com"
-                   target="_blank" rel="noopener"
-                   class="p-2 rounded-lg text-slate-500 hover:text-[#1DA1F2] hover:bg-[#1DA1F2]/10 transition-colors" title="Share on X">
+                    target="_blank" rel="noopener"
+                    class="p-2 rounded-lg text-slate-500 hover:text-[#1DA1F2] hover:bg-[#1DA1F2]/10 transition-colors"
+                    title="Share on X">
                     <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                        <path
+                            d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
                     </svg>
                 </a>
 
                 <!-- LinkedIn -->
-                <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://pylucid.com"
-                   target="_blank" rel="noopener"
-                   class="p-2 rounded-lg text-slate-500 hover:text-[#0A66C2] hover:bg-[#0A66C2]/10 transition-colors" title="Share on LinkedIn">
+                <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://pylucid.com" target="_blank"
+                    rel="noopener"
+                    class="p-2 rounded-lg text-slate-500 hover:text-[#0A66C2] hover:bg-[#0A66C2]/10 transition-colors"
+                    title="Share on LinkedIn">
                     <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                        <path
+                            d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
                     </svg>
                 </a>
 
                 <!-- Reddit -->
                 <a href="https://www.reddit.com/submit?url=https://pylucid.com&title=PyLucid%20-%20Beautiful%20Python%20Data%20Visualizations"
-                   target="_blank" rel="noopener"
-                   class="p-2 rounded-lg text-slate-500 hover:text-[#FF4500] hover:bg-[#FF4500]/10 transition-colors" title="Share on Reddit">
+                    target="_blank" rel="noopener"
+                    class="p-2 rounded-lg text-slate-500 hover:text-[#FF4500] hover:bg-[#FF4500]/10 transition-colors"
+                    title="Share on Reddit">
                     <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.687-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 0 0-.232-.095z"/>
+                        <path
+                            d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.687-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 0 0-.232-.095z" />
                     </svg>
                 </a>
 
                 <!-- Copy Link -->
                 <button onclick="copyShareLink()"
-                        class="p-2 rounded-lg text-slate-500 hover:text-neon-cyan hover:bg-neon-cyan/10 transition-colors" title="Copy link">
-                    <svg class="w-5 h-5" id="copy-link-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+                    class="p-2 rounded-lg text-slate-500 hover:text-neon-cyan hover:bg-neon-cyan/10 transition-colors"
+                    title="Copy link">
+                    <svg class="w-5 h-5" id="copy-link-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                        stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
                     </svg>
                 </button>
             </div>
@@ -92,15 +142,15 @@
 </section>
 
 <script>
-function copyShareLink() {
-    navigator.clipboard.writeText(window.location.href).then(() => {
-        const icon = document.getElementById('copy-link-icon');
-        icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>';
-        setTimeout(() => {
-            icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />';
-        }, 2000);
-    });
-}
+    function copyShareLink() {
+        navigator.clipboard.writeText(window.location.href).then(() => {
+            const icon = document.getElementById('copy-link-icon');
+            icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>';
+            setTimeout(() => {
+                icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />';
+            }, 2000);
+        });
+    }
 </script>
 
 <!-- HONEYCOMB GALLERY -->
@@ -139,12 +189,12 @@ function copyShareLink() {
             background: #cbd5e1;
             transition: transform 0.2s ease, filter 0.2s ease;
             overflow: hidden;
-            filter: drop-shadow(0 1px 2px rgba(0,0,0,0.15));
+            filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.15));
         }
 
         .dark .hex {
             background: #1a1a2e;
-            filter: drop-shadow(0 1px 3px rgba(0,0,0,0.4));
+            filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.4));
         }
 
         .hex::before {
@@ -194,17 +244,36 @@ function copyShareLink() {
             background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 100%);
         }
 
-        @media (min-width: 640px) { .honeycomb { --hex-size: 65px; } }
-        @media (min-width: 768px) { .honeycomb { --hex-size: 75px; } }
-        @media (min-width: 1024px) { .honeycomb { --hex-size: 85px; } }
-        @media (min-width: 1280px) { .honeycomb { --hex-size: 95px; } }
+        @media (min-width: 640px) {
+            .honeycomb {
+                --hex-size: 65px;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .honeycomb {
+                --hex-size: 75px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .honeycomb {
+                --hex-size: 85px;
+            }
+        }
+
+        @media (min-width: 1280px) {
+            .honeycomb {
+                --hex-size: 95px;
+            }
+        }
     </style>
 
     <div class="honeycomb">
         {% for chart in showcase_charts %}
         {% if forloop.counter0|divisibleby:14 %}
         {% if not forloop.first %}</div>{% endif %}
-        <div class="honeycomb-row">
+    <div class="honeycomb-row">
         {% endif %}
 
         <a href="{% url 'gallery:chart_detail' chart.slug %}" class="hex">
@@ -212,8 +281,9 @@ function copyShareLink() {
             <div class="hex-glow"></div>
         </a>
 
-        {% if forloop.last %}</div>{% endif %}
-        {% endfor %}
+        {% if forloop.last %}
+    </div>{% endif %}
+    {% endfor %}
     </div>
 </section>
 
@@ -223,19 +293,22 @@ function copyShareLink() {
         <div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
             <!-- Charts Count -->
             <div class="text-center">
-                <div class="text-5xl md:text-6xl lg:text-7xl font-bold text-neon-cyan mb-3">{{ total_charts|default:"1,400" }}+</div>
+                <div class="text-5xl md:text-6xl lg:text-7xl font-bold text-neon-cyan mb-3">{{
+                    total_charts|default:"1,400" }}+</div>
                 <div class="text-base md:text-lg text-slate-500 dark:text-slate-400">Charts Ready</div>
             </div>
 
             <!-- Chart Types -->
             <div class="text-center">
-                <div class="text-5xl md:text-6xl lg:text-7xl font-bold text-neon-lime mb-3">{{ total_chart_types|default:"60" }}+</div>
+                <div class="text-5xl md:text-6xl lg:text-7xl font-bold text-neon-lime mb-3">{{
+                    total_chart_types|default:"60" }}+</div>
                 <div class="text-base md:text-lg text-slate-500 dark:text-slate-400">Chart Types</div>
             </div>
 
             <!-- Categories -->
             <div class="text-center">
-                <div class="text-5xl md:text-6xl lg:text-7xl font-bold text-neon-coral mb-3">{{ total_categories|default:"10" }}</div>
+                <div class="text-5xl md:text-6xl lg:text-7xl font-bold text-neon-coral mb-3">{{
+                    total_categories|default:"10" }}</div>
                 <div class="text-base md:text-lg text-slate-500 dark:text-slate-400">Categories</div>
             </div>
 
@@ -251,7 +324,8 @@ function copyShareLink() {
 <!-- CTA -->
 <section class="py-24">
     <div class="mx-auto max-w-7xl px-6">
-        <div class="relative rounded-3xl bg-gradient-to-br from-[#27D3F5]/10 via-[#4927F5]/10 to-[#F5276C]/10 border border-white/5 p-12 md:p-16 text-center overflow-hidden">
+        <div
+            class="relative rounded-3xl bg-gradient-to-br from-[#27D3F5]/10 via-[#4927F5]/10 to-[#F5276C]/10 border border-white/5 p-12 md:p-16 text-center overflow-hidden">
             <div class="absolute top-0 right-0 w-96 h-96 bg-[#27D3F5]/10 rounded-full blur-[100px]"></div>
             <div class="absolute bottom-0 left-0 w-96 h-96 bg-[#F5276C]/10 rounded-full blur-[100px]"></div>
 
@@ -260,7 +334,8 @@ function copyShareLink() {
                 <p class="text-slate-500 dark:text-slate-400 mb-8 max-w-md mx-auto">
                     Browse {{ total_charts }}+ visualizations. Copy the code. Ship your project.
                 </p>
-                <a href="{% url 'gallery:gallery_list' %}" class="inline-flex items-center gap-2 px-8 py-4 bg-white dark:bg-white text-slate-900 rounded-xl font-semibold hover:opacity-90 transition-opacity">
+                <a href="{% url 'gallery:gallery_list' %}"
+                    class="inline-flex items-center gap-2 px-8 py-4 bg-white dark:bg-white text-slate-900 rounded-xl font-semibold hover:opacity-90 transition-opacity">
                     Browse All Charts
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />

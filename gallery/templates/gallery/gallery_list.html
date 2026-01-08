@@ -1,6 +1,48 @@
 {% extends "base.html" %}
 
-{% block title %}Examples{% endblock %}
+{% block title %}Python Chart Gallery - {{ chart_types.count }}+ Matplotlib & Plotly Examples | PyLucid{% endblock %}
+
+{% block meta_description %}Browse our complete collection of Python visualization examples. Bar charts, line graphs,
+scatter plots, heatmaps, 3D charts, and more. Matplotlib & Plotly with copy-paste code.{% endblock %}
+
+{% block og_title %}Python Chart Examples Gallery | PyLucid{% endblock %}
+{% block og_description %}{{ chart_types.count }}+ Python chart examples organized by type. Copy-paste code for your
+data science projects.{% endblock %}
+
+{% block structured_data %}
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Python Chart Gallery",
+    "description": "Complete collection of Python data visualization examples with Matplotlib and Plotly",
+    "url": "https://pylucid.com/gallery/",
+    "mainEntity": {
+        "@type": "ItemList",
+        "numberOfItems": "{{ chart_types.count }}"
+    }
+}
+</script>
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://pylucid.com/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Examples"
+        }
+    ]
+}
+</script>
+{% endblock %}
 
 {% block content %}
 <div class="mx-auto max-w-6xl px-6 py-12">

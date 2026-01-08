@@ -1,7 +1,29 @@
 {% extends "base.html" %}
 
-{% block title %}About - PyLucid{% endblock %}
-{% block meta_description %}Learn about PyLucid, the largest collection of modern Python data visualization examples.{% endblock %}
+{% block title %}About PyLucid - Open Source Python Chart Library{% endblock %}
+{% block meta_description %}Learn about PyLucid, the largest collection of modern Python data visualization examples.
+Open source, MIT licensed, free for commercial use.{% endblock %}
+
+{% block og_title %}About PyLucid - Python Data Visualization{% endblock %}
+{% block og_description %}{{ total_charts }}+ beautiful Python chart examples with copy-paste code. Open source, MIT
+license.{% endblock %}
+
+{% block structured_data %}
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "name": "About PyLucid",
+    "description": "The largest collection of modern Python data visualization examples",
+    "url": "https://pylucid.com/about/",
+    "mainEntity": {
+        "@type": "Organization",
+        "name": "PyLucid",
+        "description": "Making beautiful data visualization accessible to every Python developer"
+    }
+}
+</script>
+{% endblock %}
 
 {% block content %}
 <div class="mx-auto max-w-xl px-6 py-16">
@@ -14,7 +36,8 @@
         <!-- Mission -->
         <section class="text-center">
             <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
-                There's a persistent myth: "Python can't create beautiful visualizations." PyLucid exists to shatter it. Your Python skills are enough.
+                There's a persistent myth: "Python can't create beautiful visualizations." PyLucid exists to shatter it.
+                Your Python skills are enough.
             </p>
         </section>
 
@@ -58,9 +81,10 @@
                 Support this passion project
             </p>
             <a href="https://ko-fi.com/X8X31RTZYD" target="_blank" rel="noopener"
-               class="inline-flex items-center gap-2 px-5 py-2.5 bg-neon-cyan text-[#0a0a0f] rounded-lg font-semibold hover:opacity-90 transition text-sm">
+                class="inline-flex items-center gap-2 px-5 py-2.5 bg-neon-cyan text-[#0a0a0f] rounded-lg font-semibold hover:opacity-90 transition text-sm">
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    <path
+                        d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
                 </svg>
                 Support on Ko-fi
             </a>

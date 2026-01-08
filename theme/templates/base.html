@@ -16,22 +16,42 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ SITE_URL }}{{ request.path }}">
     <meta property="og:title" content="{% block og_title %}PyLucid - Modern Python Data Visualization{% endblock %}">
-    <meta property="og:description" content="{% block og_description %}Beautiful, modern data visualization with Python. Matplotlib and Plotly examples with clean, aesthetic designs.{% endblock %}">
+    <meta property="og:description"
+        content="{% block og_description %}Beautiful, modern data visualization with Python. Matplotlib and Plotly examples with clean, aesthetic designs.{% endblock %}">
     <meta property="og:image" content="{% block og_image %}{{ SITE_URL }}{% static 'og-image.png' %}{% endblock %}">
     <meta property="og:site_name" content="PyLucid">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="{{ SITE_URL }}{{ request.path }}">
-    <meta name="twitter:title" content="{% block twitter_title %}PyLucid - Modern Python Data Visualization{% endblock %}">
-    <meta name="twitter:description" content="{% block twitter_description %}Beautiful, modern data visualization with Python. Matplotlib and Plotly examples with clean, aesthetic designs.{% endblock %}">
-    <meta name="twitter:image" content="{% block twitter_image %}{{ SITE_URL }}{% static 'og-image.png' %}{% endblock %}">
+    <meta name="twitter:title"
+        content="{% block twitter_title %}PyLucid - Modern Python Data Visualization{% endblock %}">
+    <meta name="twitter:description"
+        content="{% block twitter_description %}Beautiful, modern data visualization with Python. Matplotlib and Plotly examples with clean, aesthetic designs.{% endblock %}">
+    <meta name="twitter:image"
+        content="{% block twitter_image %}{{ SITE_URL }}{% static 'og-image.png' %}{% endblock %}">
 
     <link rel="icon" type="image/svg+xml" href="{% static 'favicon.svg' %}">
 
+    <!-- JSON-LD Structured Data: Organization (sitewide) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "PyLucid",
+        "url": "https://pylucid.com",
+        "logo": "{{ SITE_URL }}{% static 'og-image.png' %}",
+        "description": "The largest collection of modern Python data visualization examples with dark themes and neon aesthetics.",
+        "sameAs": [
+            "https://github.com/pylucid"
+        ]
+    }
+    </script>
+    {% block structured_data %}{% endblock %}
+
     <!-- Google Analytics (loads only if cookies accepted) -->
     <script>
-        (function() {
+        (function () {
             if (localStorage.getItem('cookieConsent') === 'accepted') {
                 var script = document.createElement('script');
                 script.async = true;
@@ -39,7 +59,7 @@
                 document.head.appendChild(script);
 
                 window.dataLayer = window.dataLayer || [];
-                function gtag(){dataLayer.push(arguments);}
+                function gtag() { dataLayer.push(arguments); }
                 gtag('js', new Date());
                 gtag('config', 'G-0W48SZXFVE');
                 window.gtag = gtag;
@@ -230,7 +250,7 @@
                 document.head.appendChild(script);
 
                 window.dataLayer = window.dataLayer || [];
-                function gtag(){dataLayer.push(arguments);}
+                function gtag() { dataLayer.push(arguments); }
                 gtag('js', new Date());
                 gtag('config', 'G-0W48SZXFVE');
                 window.gtag = gtag;
