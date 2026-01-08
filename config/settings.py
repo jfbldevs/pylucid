@@ -13,6 +13,12 @@ SECRET_KEY = env('SECRET_KEY', default='django-insecure-dev-key-change-in-produc
 DEBUG = env('DEBUG')
 ALLOWED_HOSTS = env('ALLOWED_HOSTS')
 
+# Railway provides RAILWAY_PUBLIC_DOMAIN automatically
+RAILWAY_PUBLIC_DOMAIN = env('RAILWAY_PUBLIC_DOMAIN', default=None)
+if RAILWAY_PUBLIC_DOMAIN:
+    ALLOWED_HOSTS.append(RAILWAY_PUBLIC_DOMAIN)
+    CSRF_TRUSTED_ORIGINS = env.list('CSRF_TRUSTED_ORIGINS', default=[]) + [f'https://{RAILWAY_PUBLIC_DOMAIN}']
+
 # Site URL for canonical links and meta tags
 SITE_URL = env('SITE_URL', default='http://localhost:8000')
 
