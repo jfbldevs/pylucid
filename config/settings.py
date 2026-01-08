@@ -29,8 +29,6 @@ INSTALLED_APPS = [
     'gallery',
 ]
 
-if DEBUG:
-    INSTALLED_APPS += ['debug_toolbar']
 
 # Tailwind
 TAILWIND_APP_NAME = 'theme'
@@ -50,8 +48,6 @@ MIDDLEWARE = [
     'django_htmx.middleware.HtmxMiddleware',
 ]
 
-if DEBUG:
-    MIDDLEWARE.insert(2, 'debug_toolbar.middleware.DebugToolbarMiddleware')
 
 ROOT_URLCONF = 'config.urls'
 

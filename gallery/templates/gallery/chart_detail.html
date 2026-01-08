@@ -4,9 +4,10 @@
 
 
 {% block content %}
-<div class="mx-auto max-w-6xl px-6 py-12">
+<div class="mx-auto max-w-6xl px-4 sm:px-6 py-8 sm:py-12">
     <!-- Breadcrumb -->
-    <nav class="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400 mb-8">
+    <nav
+        class="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-6 sm:mb-8 overflow-x-auto whitespace-nowrap">
         <a href="{% url 'gallery:home' %}" class="hover:text-slate-900 dark:hover:text-white transition-colors">Home</a>
         <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
@@ -22,15 +23,15 @@
     <!-- Header -->
     <div class="mb-8">
         <span class="text-sm text-slate-600 dark:text-slate-400 mb-3 block">{{ chart.chart_type.name }}</span>
-        <h1 class="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-2">{{ chart.title }}</h1>
+        <h1 class="text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-2">{{ chart.title }}</h1>
         {% if chart.description %}
         <p class="text-slate-600 dark:text-slate-400">{{ chart.description }}</p>
         {% endif %}
     </div>
 
-    <div class="grid lg:grid-cols-2 gap-6">
+    <div class="grid lg:grid-cols-2 gap-4 sm:gap-6">
         <!-- Chart Output -->
-        <div class="order-1">
+        <div class="order-1 min-w-0">
             <div class="sticky top-20">
                 <div
                     class="rounded-xl border border-slate-300 dark:border-slate-800 overflow-hidden bg-white dark:bg-slate-900">
@@ -65,8 +66,8 @@
         </div>
 
         <!-- Code -->
-        <div class="order-2">
-            <div class="rounded-xl border border-slate-300 dark:border-slate-800 overflow-hidden">
+        <div class="order-2 min-w-0 w-full">
+            <div class="rounded-xl border border-slate-300 dark:border-slate-800 overflow-hidden w-full">
                 <div
                     class="flex items-center justify-between px-4 py-2.5 border-b border-slate-300 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50">
                     <span
@@ -80,7 +81,7 @@
                         <span id="copy-text">Copy</span>
                     </button>
                 </div>
-                <div class="code-container max-h-[500px] overflow-auto">
+                <div class="code-container max-h-[400px] sm:max-h-[500px] overflow-auto text-xs sm:text-sm">
                     {{ highlighted_code|safe }}
                 </div>
             </div>
@@ -109,7 +110,7 @@
             <a href="{% url 'gallery:chart_detail' related.slug %}"
                 class="group relative aspect-[4/3] bg-slate-100 dark:bg-slate-800 rounded-lg overflow-hidden flex items-center justify-center p-2">
                 <img src="{{ related.svg_preview_url }}" alt="{{ related.title }}"
-                     class="max-w-full max-h-full object-contain" loading="lazy">
+                    class="max-w-full max-h-full object-contain" loading="lazy">
                 <div
                     class="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/50 transition-colors flex items-end">
                     <div class="p-2 w-full opacity-0 group-hover:opacity-100 transition-opacity">
@@ -124,24 +125,28 @@
 </div>
 
 <!-- Donation Toast -->
-<div id="donation-toast" style="position: fixed; bottom: 24px; right: 24px; z-index: 9999; opacity: 0; transform: translateY(20px); transition: all 0.3s ease;">
-    <div class="bg-white dark:bg-slate-800 rounded-xl shadow-2xl border border-slate-200 dark:border-slate-700 p-4 max-w-sm pointer-events-auto">
+<div id="donation-toast"
+    style="position: fixed; bottom: 24px; right: 24px; z-index: 9999; opacity: 0; transform: translateY(20px); transition: all 0.3s ease;">
+    <div
+        class="bg-white dark:bg-slate-800 rounded-xl shadow-2xl border border-slate-200 dark:border-slate-700 p-4 max-w-sm pointer-events-auto">
         <div class="flex items-start gap-3">
             <span class="text-2xl">☕</span>
             <div class="flex-1">
                 <p class="text-sm font-medium text-slate-900 dark:text-white mb-1">Did this help you?</p>
                 <p class="text-xs text-slate-600 dark:text-slate-400 mb-3">Support PyLucid to keep it free & growing</p>
                 <a href="https://ko-fi.com/X8X31RTZYD" target="_blank" rel="noopener noreferrer"
-                   class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-[#FF5E5B] hover:bg-[#e54543] rounded-lg transition-colors">
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-[#FF5E5B] hover:bg-[#e54543] rounded-lg transition-colors">
                     <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M23.881 8.948c-.773-4.085-4.859-4.593-4.859-4.593H.723c-.604 0-.679.798-.679.798s-.082 7.324-.022 11.822c.164 2.424 2.586 2.672 2.586 2.672s8.267-.023 11.966-.049c2.438-.426 2.683-2.566 2.658-3.734 4.352.24 7.422-2.831 6.649-6.916zm-11.062 3.511c-1.246 1.453-4.011 3.976-4.011 3.976s-.121.119-.31.023c-.076-.057-.108-.09-.108-.09-.443-.441-3.368-3.049-4.034-3.954-.709-.965-1.041-2.7-.091-3.71.951-1.01 3.005-1.086 4.363.407 0 0 1.565-1.782 3.468-.963 1.904.82 1.832 3.011.723 4.311z"/>
+                        <path
+                            d="M23.881 8.948c-.773-4.085-4.859-4.593-4.859-4.593H.723c-.604 0-.679.798-.679.798s-.082 7.324-.022 11.822c.164 2.424 2.586 2.672 2.586 2.672s8.267-.023 11.966-.049c2.438-.426 2.683-2.566 2.658-3.734 4.352.24 7.422-2.831 6.649-6.916zm-11.062 3.511c-1.246 1.453-4.011 3.976-4.011 3.976s-.121.119-.31.023c-.076-.057-.108-.09-.108-.09-.443-.441-3.368-3.049-4.034-3.954-.709-.965-1.041-2.7-.091-3.71.951-1.01 3.005-1.086 4.363.407 0 0 1.565-1.782 3.468-.963 1.904.82 1.832 3.011.723 4.311z" />
                     </svg>
                     Support
                 </a>
             </div>
-            <button onclick="closeDonationToast()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-colors">
+            <button onclick="closeDonationToast()"
+                class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-colors">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                 </svg>
             </button>
         </div>
@@ -152,13 +157,17 @@
 <div id="chart-modal" class="fixed inset-0 z-50 hidden" onclick="closeChartModal(event)">
     <div class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
     <div class="absolute inset-4 md:inset-8 lg:inset-12 flex items-center justify-center">
-        <div class="relative w-full h-full max-w-6xl bg-white dark:bg-slate-900 rounded-2xl shadow-2xl overflow-hidden flex flex-col" onclick="event.stopPropagation()">
+        <div class="relative w-full h-full max-w-6xl bg-white dark:bg-slate-900 rounded-2xl shadow-2xl overflow-hidden flex flex-col"
+            onclick="event.stopPropagation()">
             <!-- Modal Header -->
-            <div class="flex items-center justify-between px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50">
+            <div
+                class="flex items-center justify-between px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50">
                 <h3 class="text-sm font-medium text-slate-900 dark:text-white">{{ chart.title }}</h3>
-                <button onclick="closeChartModal()" class="p-1.5 text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg transition-colors">
+                <button onclick="closeChartModal()"
+                    class="p-1.5 text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg transition-colors">
                     <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M6 18L18 6M6 6l12 12" />
                     </svg>
                 </button>
             </div>
@@ -170,133 +179,133 @@
 </div>
 
 <script>
-(function() {
-    // Use var to allow re-declaration on HTMX navigation
-    var rawCode = `{{ chart.code|escapejs }}`;
-    var isPlotly = '{{ chart.chart_type.library }}' === 'plotly';
-    var donationToastTimeout = null;
+    (function () {
+        // Use var to allow re-declaration on HTMX navigation
+        var rawCode = `{{ chart.code|escapejs }}`;
+        var isPlotly = '{{ chart.chart_type.library }}' === 'plotly';
+        var donationToastTimeout = null;
 
-    // Expose functions globally for onclick handlers
-    window.copyCode = function() {
-        navigator.clipboard.writeText(rawCode).then(function() {
-            var copyIcon = document.getElementById('copy-icon');
-            var copyText = document.getElementById('copy-text');
-            if (copyIcon) copyIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>';
-            if (copyText) copyText.textContent = 'Copied!';
-            setTimeout(function() {
-                if (copyIcon) copyIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>';
-                if (copyText) copyText.textContent = 'Copy';
-            }, 2000);
+        // Expose functions globally for onclick handlers
+        window.copyCode = function () {
+            navigator.clipboard.writeText(rawCode).then(function () {
+                var copyIcon = document.getElementById('copy-icon');
+                var copyText = document.getElementById('copy-text');
+                if (copyIcon) copyIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>';
+                if (copyText) copyText.textContent = 'Copied!';
+                setTimeout(function () {
+                    if (copyIcon) copyIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>';
+                    if (copyText) copyText.textContent = 'Copy';
+                }, 2000);
 
-            // Show donation toast after 1 second delay
-            setTimeout(window.showDonationToast, 1000);
-        });
-    };
+                // Show donation toast after 1 second delay
+                setTimeout(window.showDonationToast, 1000);
+            });
+        };
 
-    window.showDonationToast = function() {
-        var toast = document.getElementById('donation-toast');
-        if (!toast) return;
-        toast.style.opacity = '1';
-        toast.style.transform = 'translateY(0)';
-    };
+        window.showDonationToast = function () {
+            var toast = document.getElementById('donation-toast');
+            if (!toast) return;
+            toast.style.opacity = '1';
+            toast.style.transform = 'translateY(0)';
+        };
 
-    window.closeDonationToast = function() {
-        if (donationToastTimeout) {
-            clearTimeout(donationToastTimeout);
-            donationToastTimeout = null;
-        }
+        window.closeDonationToast = function () {
+            if (donationToastTimeout) {
+                clearTimeout(donationToastTimeout);
+                donationToastTimeout = null;
+            }
 
-        var toast = document.getElementById('donation-toast');
-        if (!toast) return;
-        toast.style.opacity = '0';
-        toast.style.transform = 'translateY(20px)';
-    };
+            var toast = document.getElementById('donation-toast');
+            if (!toast) return;
+            toast.style.opacity = '0';
+            toast.style.transform = 'translateY(20px)';
+        };
 
-    // Expose isPlotly for modal functions
-    window._chartIsPlotly = isPlotly;
+        // Expose isPlotly for modal functions
+        window._chartIsPlotly = isPlotly;
 
-    window.openChartModal = function() {
-        var modal = document.getElementById('chart-modal');
-        var container = document.getElementById('modal-chart-container');
-        var chartSource = document.getElementById('chart-container');
-        if (!modal || !container) return;
+        window.openChartModal = function () {
+            var modal = document.getElementById('chart-modal');
+            var container = document.getElementById('modal-chart-container');
+            var chartSource = document.getElementById('chart-container');
+            if (!modal || !container) return;
 
-        // Show modal first so we can get correct dimensions
-        modal.classList.remove('hidden');
-        document.body.style.overflow = 'hidden';
+            // Show modal first so we can get correct dimensions
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
 
-        if (chartSource) {
-            // For Plotly, create a new interactive chart that fills the modal
-            if (window._chartIsPlotly && window.Plotly) {
-                var plotDiv = chartSource.querySelector('.plotly-graph-div');
-                if (plotDiv) {
-                    // Create a new div for the modal chart
-                    var newDiv = document.createElement('div');
-                    newDiv.style.width = '100%';
-                    newDiv.style.height = '100%';
-                    container.innerHTML = '';
-                    container.appendChild(newDiv);
+            if (chartSource) {
+                // For Plotly, create a new interactive chart that fills the modal
+                if (window._chartIsPlotly && window.Plotly) {
+                    var plotDiv = chartSource.querySelector('.plotly-graph-div');
+                    if (plotDiv) {
+                        // Create a new div for the modal chart
+                        var newDiv = document.createElement('div');
+                        newDiv.style.width = '100%';
+                        newDiv.style.height = '100%';
+                        container.innerHTML = '';
+                        container.appendChild(newDiv);
 
-                    // Get container dimensions after modal is visible
-                    setTimeout(function() {
-                        var rect = container.getBoundingClientRect();
+                        // Get container dimensions after modal is visible
+                        setTimeout(function () {
+                            var rect = container.getBoundingClientRect();
 
-                        // Clone the Plotly chart data and layout
-                        var data = JSON.parse(JSON.stringify(plotDiv.data));
-                        var layout = Object.assign({}, JSON.parse(JSON.stringify(plotDiv.layout)), {
-                            autosize: false,
-                            width: rect.width,
-                            height: rect.height,
-                            margin: { l: 70, r: 50, t: 70, b: 70 }
-                        });
-                        var config = {
-                            responsive: true,
-                            displayModeBar: true,
-                            displaylogo: false,
-                            scrollZoom: true,
-                            doubleClick: 'reset'
-                        };
+                            // Clone the Plotly chart data and layout
+                            var data = JSON.parse(JSON.stringify(plotDiv.data));
+                            var layout = Object.assign({}, JSON.parse(JSON.stringify(plotDiv.layout)), {
+                                autosize: false,
+                                width: rect.width,
+                                height: rect.height,
+                                margin: { l: 70, r: 50, t: 70, b: 70 }
+                            });
+                            var config = {
+                                responsive: true,
+                                displayModeBar: true,
+                                displaylogo: false,
+                                scrollZoom: true,
+                                doubleClick: 'reset'
+                            };
 
-                        Plotly.newPlot(newDiv, data, layout, config);
-                    }, 50);
-                }
-            } else {
-                // For matplotlib, clone HTML and make image fill space
-                var img = chartSource.querySelector('img');
-                if (img) {
-                    container.innerHTML = '<img src="' + img.src + '" class="max-w-full max-h-full object-contain" alt="' + (img.alt || '') + '">';
+                            Plotly.newPlot(newDiv, data, layout, config);
+                        }, 50);
+                    }
                 } else {
-                    container.innerHTML = chartSource.innerHTML;
+                    // For matplotlib, clone HTML and make image fill space
+                    var img = chartSource.querySelector('img');
+                    if (img) {
+                        container.innerHTML = '<img src="' + img.src + '" class="max-w-full max-h-full object-contain" alt="' + (img.alt || '') + '">';
+                    } else {
+                        container.innerHTML = chartSource.innerHTML;
+                    }
                 }
             }
-        }
-    };
+        };
 
-    window.closeChartModal = function(event) {
-        if (event && event.target !== event.currentTarget) return;
-        var modal = document.getElementById('chart-modal');
-        var container = document.getElementById('modal-chart-container');
-        if (!modal || !container) return;
+        window.closeChartModal = function (event) {
+            if (event && event.target !== event.currentTarget) return;
+            var modal = document.getElementById('chart-modal');
+            var container = document.getElementById('modal-chart-container');
+            if (!modal || !container) return;
 
-        // Clean up Plotly chart to prevent memory leaks
-        if (window._chartIsPlotly && window.Plotly) {
-            var plotDiv = container.querySelector('div');
-            if (plotDiv) {
-                Plotly.purge(plotDiv);
+            // Clean up Plotly chart to prevent memory leaks
+            if (window._chartIsPlotly && window.Plotly) {
+                var plotDiv = container.querySelector('div');
+                if (plotDiv) {
+                    Plotly.purge(plotDiv);
+                }
             }
-        }
 
-        modal.classList.add('hidden');
-        document.body.style.overflow = '';
-        container.innerHTML = '';
-    };
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+            container.innerHTML = '';
+        };
 
-    // Close modal with Escape key
-    document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape') {
-            window.closeChartModal();
-        }
-    });
-})();
+        // Close modal with Escape key
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                window.closeChartModal();
+            }
+        });
+    })();
 </script>
 {% endblock %}
