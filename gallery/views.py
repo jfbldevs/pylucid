@@ -308,15 +308,15 @@ def about(request):
 
 def contact(request):
     from django.contrib import messages
+    from .models import ContactMessage
 
     if request.method == 'POST':
-        email = request.POST.get('email')
-        message_text = request.POST.get('message')
+        email = request.POST.get('email', '').strip()
+        message_text = request.POST.get('message', '').strip()
 
         if email and message_text:
-            # For now, just show success message
-            # In production, you'd send email or save to database
-            messages.success(request, 'Thanks for reaching out! For faster response, contact us on Ko-fi.')
+            ContactMessage.objects.create(email=email, message=message_text)
+            messages.success(request, 'Thanks for your message! We\'ll get back to you soon.')
         else:
             messages.error(request, 'Please fill in all fields.')
 
