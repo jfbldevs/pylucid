@@ -205,12 +205,16 @@
             if (!consent) {
                 const banner = document.getElementById('cookie-banner');
                 banner.style.display = 'block';
-                setTimeout(() => banner.style.transform = 'translateY(0)', 100);
+                setTimeout(() => banner.style.transform = 'translateY(0)', 500);
             }
         }
 
         // Show banner on page load if needed
-        document.addEventListener('DOMContentLoaded', showCookieBanner);
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', showCookieBanner);
+        } else {
+            showCookieBanner();
+        }
 
         // Custom lazy loading with robust scroll handling
         (function () {
