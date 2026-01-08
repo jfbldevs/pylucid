@@ -13,6 +13,15 @@ SECRET_KEY = env('SECRET_KEY', default='django-insecure-dev-key-change-in-produc
 DEBUG = env('DEBUG')
 ALLOWED_HOSTS = env('ALLOWED_HOSTS')
 
+# Site URL for canonical links and meta tags
+SITE_URL = env('SITE_URL', default='http://localhost:8000')
+
+# CSRF trusted origins for production
+CSRF_TRUSTED_ORIGINS = env.list('CSRF_TRUSTED_ORIGINS', default=[
+    'https://pylucid.com',
+    'https://www.pylucid.com',
+])
+
 # Apps
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -61,6 +70,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'gallery.context_processors.site_settings',
             ],
         },
     },

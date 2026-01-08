@@ -8,6 +8,25 @@
     <title>{% block title %}PyLucid{% endblock %}</title>
     <meta name="description"
         content="{% block meta_description %}Beautiful, modern data visualization with Python. Matplotlib and Plotly examples with clean, aesthetic designs.{% endblock %}">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="{{ SITE_URL }}{{ request.path }}">
+
+    <!-- Open Graph / Social Media Meta Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ SITE_URL }}{{ request.path }}">
+    <meta property="og:title" content="{% block og_title %}PyLucid - Modern Python Data Visualization{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}Beautiful, modern data visualization with Python. Matplotlib and Plotly examples with clean, aesthetic designs.{% endblock %}">
+    <meta property="og:image" content="{% block og_image %}{{ SITE_URL }}{% static 'og-image.png' %}{% endblock %}">
+    <meta property="og:site_name" content="PyLucid">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="{{ SITE_URL }}{{ request.path }}">
+    <meta name="twitter:title" content="{% block twitter_title %}PyLucid - Modern Python Data Visualization{% endblock %}">
+    <meta name="twitter:description" content="{% block twitter_description %}Beautiful, modern data visualization with Python. Matplotlib and Plotly examples with clean, aesthetic designs.{% endblock %}">
+    <meta name="twitter:image" content="{% block twitter_image %}{{ SITE_URL }}{% static 'og-image.png' %}{% endblock %}">
+
     <link rel="icon" type="image/svg+xml" href="{% static 'favicon.svg' %}">
     {% tailwind_css %}
     <script src="https://unpkg.com/htmx.org@2.0.4"></script>

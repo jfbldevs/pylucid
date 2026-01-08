@@ -26,7 +26,7 @@
                 <h2 class="text-xs font-semibold text-slate-500 dark:text-slate-500 uppercase tracking-wider mb-4">
                     Chart Types
                 </h2>
-                <nav id="chart-types-nav" class="space-y-1 max-h-[calc(100vh-12rem)] overflow-y-auto">
+                <nav id="chart-types-nav" class="space-y-1 overflow-y-scroll" style="max-height: calc(100vh - 12rem);">
                     {% for ct in chart_types %}
                     <a href="#chart-type-{{ ct.slug }}" data-name="{{ ct.name|lower }}"
                         class="chart-type-link flex items-center justify-between px-3 py-2 text-sm rounded-md text-slate-700 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors">
@@ -36,7 +36,8 @@
                     {% empty %}
                     <p class="text-sm text-slate-400 dark:text-slate-500 px-3 py-2">No chart types</p>
                     {% endfor %}
-                    <p id="no-results" class="hidden text-sm text-slate-400 dark:text-slate-500 px-3 py-2">No matches found</p>
+                    <p id="no-results" class="hidden text-sm text-slate-400 dark:text-slate-500 px-3 py-2">No matches
+                        found</p>
                 </nav>
             </div>
         </aside>
@@ -46,7 +47,8 @@
             {% if chart_types %}
             <div class="space-y-6">
                 {% for chart_type in chart_types %}
-                <div id="chart-type-{{ chart_type.slug }}" class="border border-slate-300 dark:border-slate-800 rounded-xl overflow-hidden scroll-mt-24">
+                <div id="chart-type-{{ chart_type.slug }}"
+                    class="border border-slate-300 dark:border-slate-800 rounded-xl overflow-hidden scroll-mt-24">
                     <!-- Header -->
                     <div
                         class="px-5 py-4 bg-slate-50 dark:bg-slate-800/50 border-b border-slate-300 dark:border-slate-800">
@@ -70,7 +72,7 @@
                             <a href="{% url 'gallery:chart_detail' example.slug %}"
                                 class="group relative aspect-[4/3] bg-slate-100 dark:bg-slate-800 rounded-lg overflow-hidden flex items-center justify-center p-2">
                                 <img src="{{ example.svg_preview_url }}" alt="{{ example.title }}"
-                                     class="max-w-full max-h-full object-contain" loading="lazy">
+                                    class="max-w-full max-h-full object-contain" loading="lazy">
                                 <div
                                     class="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/50 transition-colors flex items-end">
                                     <div class="p-2 w-full opacity-0 group-hover:opacity-100 transition-opacity">
@@ -109,31 +111,31 @@
 </div>
 
 <script>
-(function() {
-    var searchInput = document.getElementById('sidebar-search');
-    var chartLinks = document.querySelectorAll('.chart-type-link');
-    var noResults = document.getElementById('no-results');
+    (function () {
+        var searchInput = document.getElementById('sidebar-search');
+        var chartLinks = document.querySelectorAll('.chart-type-link');
+        var noResults = document.getElementById('no-results');
 
-    if (!searchInput) return;
+        if (!searchInput) return;
 
-    searchInput.addEventListener('input', function() {
-        var query = this.value.toLowerCase().trim();
-        var visibleCount = 0;
+        searchInput.addEventListener('input', function () {
+            var query = this.value.toLowerCase().trim();
+            var visibleCount = 0;
 
-        chartLinks.forEach(function(link) {
-            var name = link.getAttribute('data-name') || '';
-            if (query === '' || name.includes(query)) {
-                link.style.display = '';
-                visibleCount++;
-            } else {
-                link.style.display = 'none';
+            chartLinks.forEach(function (link) {
+                var name = link.getAttribute('data-name') || '';
+                if (query === '' || name.includes(query)) {
+                    link.style.display = '';
+                    visibleCount++;
+                } else {
+                    link.style.display = 'none';
+                }
+            });
+
+            if (noResults) {
+                noResults.classList.toggle('hidden', visibleCount > 0 || query === '');
             }
         });
-
-        if (noResults) {
-            noResults.classList.toggle('hidden', visibleCount > 0 || query === '');
-        }
-    });
-})();
+    })();
 </script>
 {% endblock %}
