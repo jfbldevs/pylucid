@@ -1,121 +1,75 @@
 {% extends "base.html" %}
 
 {% block title %}About - PyLucid{% endblock %}
-{% block meta_description %}Learn about PyLucid, the largest collection of modern Python data visualization examples. Our mission is to make beautiful charts accessible to everyone.{% endblock %}
+{% block meta_description %}Learn about PyLucid, the largest collection of modern Python data visualization examples.{% endblock %}
 
 {% block content %}
-<div class="mx-auto max-w-4xl px-6 py-16">
-    <h1 class="text-4xl font-bold mb-6 text-center">About PyLucid</h1>
-    <p class="text-sm text-slate-500 dark:text-slate-400 mb-16 text-center invisible">placeholder</p>
+<div class="mx-auto max-w-xl px-6 py-16">
+    <h1 class="text-4xl font-bold mb-4 text-center">About PyLucid</h1>
+    <p class="text-slate-600 dark:text-slate-400 text-center mb-10">
+        Making beautiful data visualization accessible to every Python developer.
+    </p>
 
-    <div class="prose prose-slate dark:prose-invert max-w-none space-y-10">
-        <section>
-            <div class="bg-gradient-to-r from-neon-cyan/10 to-transparent border-l-4 border-neon-cyan pl-4 sm:pl-6 py-3 sm:py-4 mb-6 sm:mb-8">
-                <p class="text-base sm:text-lg text-slate-700 dark:text-slate-300 italic">
-                    "Making beautiful data visualization accessible to every Python developer."
-                </p>
+    <div class="space-y-8">
+        <!-- Mission -->
+        <section class="text-center">
+            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                There's a persistent myth: "Python can't create beautiful visualizations." PyLucid exists to shatter it. Your Python skills are enough.
+            </p>
+        </section>
+
+        <!-- Stats -->
+        <section class="grid grid-cols-2 gap-4 text-center">
+            <div class="bg-slate-50 dark:bg-slate-900 rounded-lg p-4">
+                <p class="text-2xl font-bold text-neon-cyan">{{ total_charts }}+</p>
+                <p class="text-sm text-slate-500 dark:text-slate-400">Chart Examples</p>
+            </div>
+            <div class="bg-slate-50 dark:bg-slate-900 rounded-lg p-4">
+                <p class="text-2xl font-bold text-neon-cyan">MIT</p>
+                <p class="text-sm text-slate-500 dark:text-slate-400">Open Source</p>
             </div>
         </section>
 
-        <section>
-            <h2 class="text-xl sm:text-2xl font-semibold mb-3 sm:mb-4">Our Mission</h2>
-            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-                There's a persistent myth in the dev community: "Python can't create modern, beautiful visualizations." PyLucid exists to shatter that myth. No need to learn a new language. Your Python skills are enough.
-            </p>
-        </section>
-
-        <section>
-            <h2 class="text-xl sm:text-2xl font-semibold mb-3 sm:mb-4">What We Offer</h2>
-            <div class="grid sm:grid-cols-2 gap-4 sm:gap-6 mt-4 sm:mt-6">
-                <div class="bg-slate-100 dark:bg-slate-800/50 rounded-lg p-4 sm:p-6">
-                    <div class="w-10 sm:w-12 h-10 sm:h-12 bg-neon-cyan/20 rounded-lg flex items-center justify-center mb-3 sm:mb-4">
-                        <svg class="w-5 sm:w-6 h-5 sm:h-6 text-neon-cyan" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                        </svg>
-                    </div>
-                    <h3 class="text-base sm:text-lg font-semibold mb-2">{{ total_charts }}+ Chart Examples</h3>
-                    <p class="text-slate-600 dark:text-slate-300 text-xs sm:text-sm">
-                        A comprehensive collection of charts covering basic visualizations to advanced statistical plots.
-                    </p>
-                </div>
-
-                <div class="bg-slate-100 dark:bg-slate-800/50 rounded-lg p-4 sm:p-6">
-                    <div class="w-10 sm:w-12 h-10 sm:h-12 bg-neon-cyan/20 rounded-lg flex items-center justify-center mb-3 sm:mb-4">
-                        <svg class="w-5 sm:w-6 h-5 sm:h-6 text-neon-cyan" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-                        </svg>
-                    </div>
-                    <h3 class="text-base sm:text-lg font-semibold mb-2">Copy-Paste Ready</h3>
-                    <p class="text-slate-600 dark:text-slate-300 text-xs sm:text-sm">
-                        Every chart comes with complete, self-contained code that you can copy and use immediately in your projects.
-                    </p>
-                </div>
-
-                <div class="bg-slate-100 dark:bg-slate-800/50 rounded-lg p-4 sm:p-6">
-                    <div class="w-10 sm:w-12 h-10 sm:h-12 bg-neon-cyan/20 rounded-lg flex items-center justify-center mb-3 sm:mb-4">
-                        <svg class="w-5 sm:w-6 h-5 sm:h-6 text-neon-cyan" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-                        </svg>
-                    </div>
-                    <h3 class="text-base sm:text-lg font-semibold mb-2">Modern Dark Themes</h3>
-                    <p class="text-slate-600 dark:text-slate-300 text-xs sm:text-sm">
-                        All charts feature beautiful dark and light themes with neon aesthetics that look great in any application.
-                    </p>
-                </div>
-
-                <div class="bg-slate-100 dark:bg-slate-800/50 rounded-lg p-4 sm:p-6">
-                    <div class="w-10 sm:w-12 h-10 sm:h-12 bg-neon-cyan/20 rounded-lg flex items-center justify-center mb-3 sm:mb-4">
-                        <svg class="w-5 sm:w-6 h-5 sm:h-6 text-neon-cyan" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-                        </svg>
-                    </div>
-                    <h3 class="text-base sm:text-lg font-semibold mb-2">Free & Open Source</h3>
-                    <p class="text-slate-600 dark:text-slate-300 text-xs sm:text-sm">
-                        All code examples are released under the MIT License. Use them freely in personal and commercial projects.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <section>
-            <h2 class="text-xl sm:text-2xl font-semibold mb-3 sm:mb-4">Built with Python</h2>
-            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-                PyLucid showcases the power and versatility of Python's data visualization ecosystem. All examples use modern Python libraries with clean, production-ready code that you can adapt for your specific needs - whether you're building dashboards, reports, research papers, or data applications.
-            </p>
-        </section>
-
-        <section>
-            <h2 class="text-xl sm:text-2xl font-semibold mb-3 sm:mb-4">Who Is This For?</h2>
-            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-3 sm:mb-4">
-                PyLucid is designed for:
-            </p>
-            <ul class="list-disc list-inside text-sm sm:text-base text-slate-600 dark:text-slate-300 space-y-1.5 sm:space-y-2 ml-2 sm:ml-4">
-                <li><strong>Data Scientists</strong> looking for inspiration</li>
-                <li><strong>Python Developers</strong> wanting beautiful charts</li>
-                <li><strong>Students</strong> learning visualization techniques</li>
-                <li><strong>Researchers</strong> preparing publication figures</li>
-                <li><strong>Dashboard Builders</strong> creating modern apps</li>
+        <!-- Features -->
+        <section class="bg-slate-50 dark:bg-slate-900 rounded-lg p-6">
+            <ul class="space-y-3 text-slate-600 dark:text-slate-300 text-sm">
+                <li class="flex items-center gap-3">
+                    <span class="text-neon-cyan">✓</span>
+                    Copy-paste ready code for immediate use
+                </li>
+                <li class="flex items-center gap-3">
+                    <span class="text-neon-cyan">✓</span>
+                    Modern dark and light themes
+                </li>
+                <li class="flex items-center gap-3">
+                    <span class="text-neon-cyan">✓</span>
+                    Matplotlib and Plotly support
+                </li>
+                <li class="flex items-center gap-3">
+                    <span class="text-neon-cyan">✓</span>
+                    Free for personal and commercial use
+                </li>
             </ul>
         </section>
 
-        <section>
-            <h2 class="text-xl sm:text-2xl font-semibold mb-3 sm:mb-4">Support the Project</h2>
-            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-3 sm:mb-4">
-                PyLucid is a passion project maintained in our free time. If you find it useful, consider supporting us:
+        <!-- Support -->
+        <section class="text-center">
+            <p class="text-slate-500 dark:text-slate-400 text-sm mb-4">
+                Support this passion project
             </p>
-            <a href="https://ko-fi.com/X8X31RTZYD" target="_blank" rel="noopener noreferrer"
-               class="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 bg-neon-cyan text-[#0a0a0f] rounded-lg font-semibold hover:opacity-90 transition-opacity text-sm sm:text-base">
-                <svg class="h-4 sm:h-5 w-4 sm:w-5" viewBox="0 0 24 24" fill="currentColor">
+            <a href="https://ko-fi.com/X8X31RTZYD" target="_blank" rel="noopener"
+               class="inline-flex items-center gap-2 px-5 py-2.5 bg-neon-cyan text-[#0a0a0f] rounded-lg font-semibold hover:opacity-90 transition text-sm">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
                 </svg>
                 Support on Ko-fi
             </a>
         </section>
 
-        <section>
-            <h2 class="text-xl sm:text-2xl font-semibold mb-3 sm:mb-4">Get in Touch</h2>
-            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-                Have questions or want to say hello? Visit our <a href="{% url 'gallery:contact' %}" class="text-neon-cyan hover:underline">Contact page</a>.
+        <!-- Contact -->
+        <section class="text-center pt-4">
+            <p class="text-slate-500 dark:text-slate-400 text-sm">
+                Questions? <a href="{% url 'gallery:contact' %}" class="text-neon-cyan hover:underline">Contact us</a>
             </p>
         </section>
     </div>

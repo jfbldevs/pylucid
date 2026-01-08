@@ -303,7 +303,11 @@ def cookie_policy(request):
 
 
 def about(request):
-    return render(request, 'gallery/about.html')
+    from .models import ChartExample
+    total_charts = ChartExample.objects.count()
+    return render(request, 'gallery/about.html', {
+        'total_charts': f"{total_charts:,}",
+    })
 
 
 def contact(request):
