@@ -156,27 +156,22 @@
     </footer>
 
     <!-- Cookie Consent Banner -->
-    <div id="cookie-banner" class="fixed bottom-0 left-0 right-0 z-50 transform translate-y-full transition-transform duration-300" style="display: none;">
-        <div class="bg-slate-900/95 dark:bg-slate-950/95 backdrop-blur-lg border-t border-slate-700 dark:border-slate-800">
-            <div class="max-w-7xl mx-auto px-6 py-4">
-                <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
-                    <div class="flex-1 text-center sm:text-left">
-                        <p class="text-sm text-slate-300">
-                            We use cookies to enhance your experience and show relevant ads.
-                            <a href="{% url 'gallery:cookie_policy' %}" class="text-neon-cyan hover:underline">Learn more</a>
-                        </p>
-                    </div>
-                    <div class="flex items-center gap-3">
-                        <button onclick="rejectCookies()"
-                            class="px-4 py-2 text-sm text-slate-400 hover:text-white transition-colors">
-                            Reject
-                        </button>
-                        <button onclick="acceptCookies()"
-                            class="px-6 py-2 bg-neon-cyan text-slate-900 rounded-lg text-sm font-medium hover:opacity-90 transition-opacity">
-                            Accept
-                        </button>
-                    </div>
-                </div>
+    <div id="cookie-banner" class="fixed z-50 max-w-sm transition-all duration-300"
+        style="display: none; bottom: 1rem; right: 1rem; transform: translateY(100%); opacity: 0;">
+        <div class="bg-white dark:bg-slate-900 rounded-xl shadow-2xl border border-slate-200 dark:border-slate-800 p-4">
+            <p class="text-sm text-slate-600 dark:text-slate-300 mb-3">
+                We use cookies to enhance your experience.
+                <a href="{% url 'gallery:cookie_policy' %}" class="text-neon-cyan hover:underline">Learn more</a>
+            </p>
+            <div class="flex gap-2">
+                <button onclick="rejectCookies()"
+                    class="flex-1 px-3 py-1.5 text-xs text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 transition-colors">
+                    Decline
+                </button>
+                <button onclick="acceptCookies()"
+                    class="flex-1 px-3 py-1.5 bg-neon-cyan text-slate-900 rounded-lg text-xs font-medium hover:opacity-90 transition-opacity">
+                    Accept
+                </button>
             </div>
         </div>
     </div>
@@ -185,36 +180,28 @@
         // Cookie Consent
         function acceptCookies() {
             localStorage.setItem('cookieConsent', 'accepted');
-            hideCookieBanner();
-            // Initialize AdSense or analytics here if needed
+            const banner = document.getElementById('cookie-banner');
+            if (banner) banner.style.display = 'none';
         }
 
         function rejectCookies() {
             localStorage.setItem('cookieConsent', 'rejected');
-            hideCookieBanner();
-        }
-
-        function hideCookieBanner() {
             const banner = document.getElementById('cookie-banner');
-            banner.style.transform = 'translateY(100%)';
-            setTimeout(() => banner.style.display = 'none', 300);
+            if (banner) banner.style.display = 'none';
         }
 
-        function showCookieBanner() {
+        // Show banner only if no consent stored
+        (function () {
             const consent = localStorage.getItem('cookieConsent');
             if (!consent) {
                 const banner = document.getElementById('cookie-banner');
-                banner.style.display = 'block';
-                setTimeout(() => banner.style.transform = 'translateY(0)', 500);
+                if (banner) {
+                    banner.style.display = 'block';
+                    banner.style.transform = 'translateY(0)';
+                    banner.style.opacity = '1';
+                }
             }
-        }
-
-        // Show banner on page load if needed
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', showCookieBanner);
-        } else {
-            showCookieBanner();
-        }
+        })();
 
         // Custom lazy loading with robust scroll handling
         (function () {
