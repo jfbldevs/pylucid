@@ -4,8 +4,8 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 env = environ.Env(
-    DEBUG=(bool, False),
-    ALLOWED_HOSTS=(list, ['localhost', '127.0.0.1', 'pylucid.com', 'www.pylucid.com']),
+    DEBUG=(bool, True),
+    ALLOWED_HOSTS=(list, ['localhost', '127.0.0.1', 'pylucid.com', 'www.pylucid.com', '.railway.app', '.up.railway.app']),
 )
 environ.Env.read_env(BASE_DIR / '.env')
 
