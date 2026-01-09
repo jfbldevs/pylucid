@@ -2,13 +2,10 @@
 
 {% block title %}{{ chart_type.name }} Python Examples - {{ chart_type.library|title }} Charts | PyLucid{% endblock %}
 
-{% block meta_description %}{{ examples.count }}+ {{ chart_type.name }} examples using {{ chart_type.library|title }} in
-Python. {{ chart_type.description|default:"Copy-paste code with modern dark themes and professional aesthetics." }}{%
-endblock %}
+{% block meta_description %}{{ examples.count }}+ {{ chart_type.name }} examples using {{ chart_type.library|title }} in Python. {{ chart_type.description|default:"Copy-paste code with modern dark themes and professional aesthetics." }}{% endblock %}
 
 {% block og_title %}{{ chart_type.name }} - {{ chart_type.library|title }} Python Examples{% endblock %}
-{% block og_description %}All {{ chart_type.name|lower }} examples with {{ chart_type.library|title }}. Professional
-Python visualizations with copy-paste code.{% endblock %}
+{% block og_description %}All {{ chart_type.name|lower }} examples with {{ chart_type.library|title }}. Professional Python visualizations with copy-paste code.{% endblock %}
 
 {% block structured_data %}
 <script type="application/ld+json">
@@ -84,8 +81,7 @@ Python visualizations with copy-paste code.{% endblock %}
         {% if chart_type.description %}
         <p class="text-slate-600 dark:text-slate-400">{{ chart_type.description }}</p>
         {% endif %}
-        <p class="text-sm text-slate-500 dark:text-slate-500 mt-2">{{ examples.count }} example{{
-            examples.count|pluralize }}</p>
+        <p class="text-sm text-slate-500 dark:text-slate-500 mt-2">{{ examples.count }} example{{ examples.count|pluralize }}</p>
     </div>
 
     <!-- Examples Grid -->
