@@ -40,7 +40,7 @@ INSTALLED_APPS = [
     # Third party
     'tailwind',
     'theme',
-    'django_htmx',
+
     # Local
     'gallery',
 ]
@@ -61,7 +61,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    'django_htmx.middleware.HtmxMiddleware',
+
 ]
 
 
