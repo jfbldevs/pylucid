@@ -1,4 +1,5 @@
 import environ
+from django.core.exceptions import ImproperlyConfigured
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -9,8 +10,13 @@ env = environ.Env(
 )
 environ.Env.read_env(BASE_DIR / '.env')
 
-SECRET_KEY = env('SECRET_KEY', default='django-insecure-dev-key-change-in-production')
 DEBUG = env('DEBUG')
+SECRET_KEY = env('SECRET_KEY', default='')
+if not SECRET_KEY:
+    if not DEBUG:
+        raise ImproperlyConfigured('Set the SECRET_KEY environment variable when DEBUG is False.')
+    # Local development only: this key is public, so it must never be used in production.
+    SECRET_KEY = 'django-insecure-local-development-only'
 ALLOWED_HOSTS = env('ALLOWED_HOSTS')
 
 # Railway provides RAILWAY_PUBLIC_DOMAIN automatically
